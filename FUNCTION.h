@@ -94,14 +94,21 @@ void afficher_conteneurs_filtres_par_zones(ListeZone *lz, ListeConteneur *lc);
 void liberer_ListeConteneur(ListeConteneur* lc);
 
 Camion saisir_camion();
-void ajouter_camion(ListeCamion *lcam, Camion c);
-void  modifier_camion(ListeCamion *lcam, Camion c);
-void  supprimer_camion(ListeCamion *lcam, Camion c);
-ElementCamion *chercher_camion(ListeCamion *lcam, Camion c);
-ElementCamion *chercher_camion_disponible(ListeCamion *lcam, Camion c);
 void afficher_camion(Camion c);
-void afficher_camions(ListeCamion *lcam);
-void afficher_camion_par_zone(ListeCamion *lcam, ListeZone *lz);
+Camion *rechercher_camion(ListeCamion *l, int id);
+void initialiser_liste_Camion(ListeCamion *l);
+void afficher_Camion(ListeCamion *l);
+void ajouter_camion_en_tete(ListeCamion *l, ListeZone z);
+void ajouter_camion_en_fin(ListeCamion *l, ListeZone z);
+void ajouter_camion(ListeCamion *l);
+ElementCamion *chercher_ElementCamion(ListeCamion *l, int id_cam);
+void supprimer_camion_tete(ListeCamion *l);
+void supprimer_camion_fin(listeCamion *l);
+void supprimer_conteneur(ListeConteneur *l);
+int valide_zone(ListeCamion *l, int id_zone);
+void afficher_camion_par_zone(ListeCamion *l, int id_zone);
+void afficher_camion_filtres_par_zones(ListeZone *lz, ListeCamion *lc);
+Camion *chercher_camion_disponible(ListeCamion *l);
 
 Zone saisir_zone();
 void init_ListeZone(ListeZone* lz);
