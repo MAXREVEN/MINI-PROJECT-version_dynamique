@@ -38,7 +38,7 @@ void afficher_conteneur(Conteneur c){
 void afficher_conteneurs(ListeConteneur *lc){
     if (lc->debut==NULL) printf("la liste est vide!\n");
     else {
-        ElementConteneur* i=l->debut;
+        ElementConteneur* i=lc->debut;
         while(i!=NULL)
         {
             afficher_conteneur(i->data);
