@@ -1,1 +1,249 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <windows.h>
+#include "FUNCTION.h"
 
+int main()
+{
+    SetConsoleOutputCP(65001);
+    int choix, run;
+    time_t secondes;
+    struct tm instant;
+    ListeConteneur lcont;
+    ListeZone lz;
+    ListeCamion lcam;
+    ListeCollecte lcoll;
+    while (1)
+    {
+        printf("1. Gestion des zones et conteneurs\n");
+        printf("2. Gestion des camions de collecte\n");
+        printf("3. Opérations de collecte et vidage\n");
+        printf("4. Statistiques et alertes\n");
+        printf("0. Quitter\n" );
+        printf("Donner votre choix: ");
+        scanf("%d", &choix);
+        switch (choix)
+        {
+        case 1:
+        {
+            run = 1;
+            while (run)
+            {
+                printf("1. Ajouter un conteneur / une zone\n");
+                printf("2. Modifier les informations d'un conteneur\n");
+                printf("3. Supprimer un conteneur\n");
+                printf("4. Afficher la liste des conteneurs\n");
+                printf("5. Afficher les conteneurs filtres par zone\n");
+                printf("0. precedent\n" );
+                printf("Donner votre choix: ");
+                scanf("%d", &choix);
+                switch (choix)
+                {
+                case 1:
+                {
+                    int c;
+                    printf("1. Ajouter un conteneur\n");
+                    printf("2. Ajouter une zone\n");
+                    scanf("%d", &c);
+                    switch (c){
+                    case 1:{
+                        init_ListeConteneur(&lcont);
+                        int reponse=0;
+                        do 
+                        {
+                        Conteneur c;
+                        c=saisir_conteneur();
+                        ajouter_conteneur(&lcont,c);
+                        printf("Voulez vous ajouter un conteneur? 1 si oui, 0 sinon : \n");
+                        scanf("%d",&reponse);
+                        }while (reponse==1);
+                        break;}
+                    case 2:{
+                        init_ListeZone(&lz);
+                        int rep=0;
+                        do{
+                        Zone z;
+                        z=saisir_zone();
+                        ajouter_zone(&lz,z);
+                        printf("Voulez vous ajouter un conteneur? 1 si oui, 0 sinon : \n");
+                        scanf("%d",&rep);
+                        }while(rep==1);
+                        break;}
+                    default:
+                        printf("choix errone!\n");
+                    }
+                    break;
+                }
+                case 2:
+                {
+                    scanf("%i",&id);
+                    modifier_conteneur(&lcont,&lz,id);
+                    break;
+                }
+                case 3:
+                {
+                    Conteneur c;
+                    c=saisir_conteneur();
+                    supprimer_conteneur(&lcont,c);
+                    break;
+                }
+                case 4:
+                {
+                    afficher_conteneurs(&lcont);
+                    break;
+                }
+                case 5:
+                {
+                    afficher_conteneurs_filtres_par_zones(&lz,&lcont);
+                    break;
+                }
+                case 0:
+                    run = 0;
+                    break;
+                default:
+                    printf("choix errone!\n");
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            run = 1;
+            while (run)
+            printf("1. Ajouter un camion\n");
+            printf("2. Modifier les informations d'un camion\n");
+            printf("3. Supprimer un camion\n");
+            printf("4. Afficher tous les camions et leur taux de remplissage\n");
+            printf("5. Afficher camions filtres par zones \n");
+            printf("0. precedent\n");
+            printf("Donner votre choix = ");
+            scanf("%d",&choix);
+            switch (choix)
+            {
+                case 1:
+                    {
+                        initialiser_liste_Camion(&lcam);
+                        ajouter_camion(&lcam,&lz);
+                        break;
+                    }
+                case 2:
+                    {
+                        int id_cam;
+                        printf("Saisir l'id du camion = ");
+                        scanf("%d",&id_cam);
+                        modifier_camion(&lcam,&lz,id_cam);
+                        break;
+                    }
+                case 3:
+                    {
+                        supprimer_camion(&lcam);
+                        break;
+                    }
+                case 4:
+                    {
+                        afficher_Camions(&lcam);
+                        break;
+                    }
+                case 5:
+                    {
+                        afficher_camion_filtres_par_zones(&lz,&lcam);
+                        break;
+                    }
+                case 0:
+                    run=0;
+                    break;
+                default:
+                    printf("choix errone!\n");
+            }
+            break;
+        } 
+        case 3:
+        {
+            run = 1;
+            while (run)
+            {
+                printf("1. Vider un conteneur\n");
+                printf("2. Décharger un camion\n");
+                printf("3. Afficher l'historique complet des opérations de collecte\n");
+                printf("0. precedent\n");
+                printf("Donner votre choix: ");
+                if (scanf("%d", &choix) != 1) {
+                    while (getchar() != '\n');
+                        continue;
+                }
+                switch (choix)
+                {
+                case 1:
+                    vider_conteneur(&lcont, &lcam, &lcoll);
+                    break;
+                case 2:
+                    dech_camion(&lcam);
+                    break;
+                case 3:
+                    hist_collecte(&lcoll);
+                    break;
+                case 0:
+                    run = 0;
+                    break;
+                }
+            }
+            break;
+        }
+        /*case 4:
+        {
+            run = 1;
+            while (run)
+            {
+                printf("1. Afficher la liste prioritaire des conteneurs saturés ou en alerte\n");
+                printf("2. Statistiques de remplissage et de volume collecté par zone\n");
+                printf("3. Statistiques par camion\n");
+                printf("4. Tri des conteneurs ou des opérations\n");
+                printf("5. Recherche d'un conteneur ou d'un camion par ID, emplacement ou zone\n");
+                printf("0. precedent\n");
+
+                printf("Donner votre choix: ");
+                scanf("%d", &choix);
+                switch (choix)
+                {
+                case 1:
+                {
+                    ajout_conteneur(tabcont);
+                    break;
+                }
+                case 2:
+                {
+                    mod_conteneur(tabcont);
+                    break;
+                }
+                case 3:
+                {
+                    supp_conteneur(tabcont);
+                    break;
+                }
+                case 3:
+                {
+                    supp_conteneur(tabcont);
+                    break;
+                }
+                case 4:
+                {
+                    afficher_conteneur(tabcont);
+                    break;
+                }
+                case 0:
+                    run = 0;
+                    break;
+                }
+            }
+            break;
+        }*/
+        case 0:
+            exit(0);
+        default:
+            printf("Choix errone!\n");
+        }
+    }
+    return 0;
+}
