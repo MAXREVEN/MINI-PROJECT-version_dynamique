@@ -11,12 +11,21 @@ Camion saisir_camion(){
     scanf("%19s",c.matricule);
     printf("saisir le maximum d'occupation du camion =");
     scanf("%f",&c.max_occup_cam);
+    while (c.max_occup_cam <= 0) {
+        printf("le maximum d'occupation doit etre strictement positif ");
+        scanf("%f",&c.max_occup_cam);}
     printf("saisir la valuer d'occupation actuelle du camion =");
     scanf("%f",&c.val_occup_cam);
+    while (c.val_occup_cam < 0 || c.val_occup_cam > c.max_occup_cam) {
+        printf("l'occupation actuelle doit etre <= %.2f",c.max_occup_cam);
+        scanf("%f",&c.val_occup_cam);}
     printf("saisir l'id de la zone du camion =");
     scanf("%d",&c.id_zone);
     printf("saisir l'etat du camion =");
     scanf("%d",&c.etat_dispo);
+    while (c.etat_dispo != 0 && c.etat_dispo != 1){  // 1=disponible , 0=occupe
+        printf("l'etat doit etre 0 ou 1 ");
+        scanf("%d",&c.etat_dispo);}
     return c;}
 
 void afficher_camion(Camion c){
@@ -41,6 +50,14 @@ Camion *rechercher_camion(ListeCamion *l,int id_cam) {
     return NULL;
 }
 
+int zone_existe(ListeZone *l,int id_zone){
+    ElementZone *parc=l->debut;
+    while (parc!=NULL){
+        if (parc->data.id_zone==id_zone) return 1;
+        parc = parc->suiv;}
+    return 0;
+}
+
 void initialiser_liste_Camion(ListeCamion *l) {l->debut=NULL;}
 
 void afficher_Camions(ListeCamion *l){
@@ -53,13 +70,13 @@ void afficher_Camions(ListeCamion *l){
         c=c->suiv;}
 }
 
-void ajouter_camion_en_tete(ListeCamion *l,ListeZone z){
+void ajouter_camion_en_tete(ListeCamion *l,ListeZone *z){
     ElementCamion *e;
     Camion c;
     int rep=0;
     do
     {   c=saisir_camion();
-        while (rechercher_camion(l,c.id_cam)!=NULL || valider_zoneZ(z,c.id_zone)==0){
+        while (rechercher_camion(l,c.id_cam)!=NULL || zone_existe(z,c.id_zone)==0){
                 printf("veuillez saisir un autre camion!\n");
                 c=saisir_camion();}
         e=(ElementCamion*)malloc(sizeof(ElementCamion));
@@ -71,12 +88,12 @@ void ajouter_camion_en_tete(ListeCamion *l,ListeZone z){
     }while(rep==1);}
 
 
-void ajouter_camion_en_fin(ListeCamion *l,ListeZone z){
+void ajouter_camion_en_fin(ListeCamion *l,ListeZone *z){
     Camion c;
     int rep=0;
     do
     {   c=saisir_camion();
-        while (rechercher_camion(l,c.id_cam)!=NULL || valider_zoneZ(z,c.id_zone)==0){
+        while (rechercher_camion(l,c.id_cam)!=NULL || zone_existe(z,c.id_zone)==0){
             printf("veuillez saisir un autre camion !\n");
             c=saisir_camion();}
         ElementCamion *e=(ElementCamion*)malloc(sizeof(ElementCamion));
@@ -94,7 +111,7 @@ void ajouter_camion_en_fin(ListeCamion *l,ListeZone z){
 }
 
 
-void ajouter_camion(ListeCamion *l,ListeZone z){
+void ajouter_camion(ListeCamion *l,ListeZone *z){
     int choix;
     printf ("1. ajout en tete\n");
     printf ("2. ajout en queue\n");
@@ -195,13 +212,13 @@ Camion *chercher_camion_disponible(ListeCamion *l){
         parc = parc->suiv;}
     return NULL;
 }
-void  modifier_camion(ListeCamion *l, int id_cam){
+void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam){
     if (l->debut==NULL) {
             printf("la liste est vide !\n");
             return;}
     ElementCamion *e=chercher_ElementCamion(l,id_cam);
     if (e==NULL) {
-            printf("aucun camion existant");
+            printf("aucun camion existant !");
             return;}
     int choix;
     printf("1. modifier la matricule du camion\n ");
@@ -221,16 +238,29 @@ void  modifier_camion(ListeCamion *l, int id_cam){
             scanf("%f",&e->data.max_occup_cam);
                 break;}
         case 3:{
+            float nouvelle_val;
             printf("saisir la nouvelle valeur d'occupation actuelle =");
-            scanf("%f",&e->data.val_occup_cam);}
-            break;
+            scanf("%f",&nouvelle_val);
+            while (nouvelle_val < 0 || nouvelle_val > e->data.max_occup_cam) {
+                printf("l'occupation doit etre <= %.2f",e->data.max_occup_cam);
+                scanf("%f",&nouvelle_val);}
+            e->data.val_occup_cam=nouvelle_val;
+            break;}
         case 4:{
+            Zone nouvelle_zone;
             printf("saisir la nouvelle zone =");
-            scanf("%d",&e->data.id_zone);}
-            break;
+            scanf("%d",&nouvelle_zone.id_zone);
+            if (zone_existe(z,nouvelle_zone.id_zone)==1) e->data.id_zone=nouvelle_zone.id_zone;
+            printf("aucune zone existante !");
+            break;}
         case 5:{
-            printf("saisir le nouvel etat = ");
-            scanf("%d",&e->data.etat_dispo);
+            int nouvel_etat;
+            printf("saisir le nouvel etat =");
+            scanf("%d",&nouvel_etat);
+            while (nouvel_etat!=0 && nouvel_etat!=1){
+                    printf("l'etat doit etre 0 ou 1");
+                    scanf("%d",&nouvel_etat);}
+            e->data.etat_dispo=nouvel_etat;
             break;}
         default:{
             printf("choix errone!\n");}
