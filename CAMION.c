@@ -3,6 +3,7 @@
 #include <string.h>
 #include <time.h>
 #include "FUNCTION.h"
+
 Camion saisir_camion(){
     Camion c;
     printf("saisir l'id du camion =");
@@ -212,6 +213,7 @@ Camion *chercher_camion_disponible(ListeCamion *l){
         parc = parc->suiv;}
     return NULL;
 }
+
 void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam){
     if (l->debut==NULL) {
             printf("la liste est vide !\n");
