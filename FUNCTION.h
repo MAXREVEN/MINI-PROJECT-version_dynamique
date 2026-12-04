@@ -85,6 +85,7 @@ void ajout_en_tete(ListeConteneur *lc,Conteneur c);
 void ajout_en_queue(ListeConteneur *lc,Conteneur c);
 void ajout_Conteneur_selon_max_occup(ListeConteneur*lc,Conteneur c);
 void  ajouter_conteneur(ListeConteneur *lc,Conteneur c);
+void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont);
 void  supprimer_conteneur(ListeConteneur *lc,Conteneur c);
 ElementConteneur *chercher_conteneur(ListeConteneur *lc, Conteneur c);
 int valide_zoneC(ListeConteneur* lc,int idz);
