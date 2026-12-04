@@ -46,6 +46,9 @@ void afficher_conteneurs(ListeConteneur *lc){
         }
     }
 }
+void init_ListeConteneur(ListeConteneur* lc){
+    lc->debut=NULL;
+}
 void ajout_en_tete(ListeConteneur *lc,Conteneur c){
     ElementConteneur*n;
     n=(ElementConteneur*)malloc(sizeof(ElementConteneur));
