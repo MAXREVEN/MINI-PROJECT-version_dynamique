@@ -57,7 +57,7 @@ void ajouter_camion_en_tete(ListeCamion *l,ListeZone z){
     do
     {   c=saisir_camion();
         while (rechercher_camion(l,c.id_cam)!=NULL || valider_zone_camion(z,c.id_zone)==0){
-                printf("veuillez saisir un autre conteneur!\n");
+                printf("veuillez saisir un autre camion!\n");
                 c=saisir_camion();}
         e=(ElementCamion*)malloc(sizeof(ElementCamion));
         e->data=c;
@@ -123,7 +123,7 @@ void supprimer_camion_tete(ListeCamion *l){
     free(n);}
 
 void supprimer_camion_fin(ListeCamion *l){
-    ElementCamion *parc,*preced;
+    ElementCamion *parc,*preced = NULL;
     if (l->debut==NULL) printf("la liste est vide\n");
     else if (l->debut->suiv==NULL){
         free(l->debut);
@@ -149,7 +149,7 @@ void  supprimer_camion(ListeCamion *l){
     }
 }
 
-int valide_zone_camion(ListeCamion *l,int id_zone){
+int valider_zone_camion(ListeCamion *l,int id_zone){
     ElementCamion *parc=l->debut;
     while (parc!=NULL){
         if (parc->data.id_zone==id_zone) return 1;
@@ -177,7 +177,7 @@ void afficher_camion_filtres_par_zones(ListeZone *lz,ListeCamion *lc){
             return;}
     ElementZone* parc=lz->debut;
     while(parc!=NULL){
-        printf("--- les informations du camion identifie par %d ---\n", parc->data.id_zone);
+        printf("--- les informations du camion dans la zone identifie par %d ---\n", parc->data.id_zone);
         afficher_camion_par_zone(lc,parc->data.id_zone);
         parc=parc->suiv;}
 }
