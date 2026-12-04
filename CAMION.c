@@ -56,7 +56,7 @@ void ajouter_camion_en_tete(ListeCamion *l,ListeZone z){
     int rep=0;
     do
     {   c=saisir_camion();
-        while (rechercher_camion(l,c.id_cam)!=NULL || valider_zone_camion(z,c.id_zone)==NULL){
+        while (rechercher_camion(l,c.id_cam)!=NULL || valider_zone_camion(z,c.id_zone)==0){
                 printf("veuillez saisir un autre conteneur!\n");
                 c=saisir_camion();}
         e=(ElementCamion*)malloc(sizeof(ElementCamion));
