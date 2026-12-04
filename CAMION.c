@@ -43,8 +43,10 @@ Camion *rechercher_camion(ListeCamion *l,int id_cam) {
 
 void initialiser_liste_Camion(ListeCamion *l) {l->debut=NULL;}
 
-void afficher_Camion(ListeCamion *l){
-    if (l->debut==NULL) printf("la liste est vide\n");
+void afficher_Camions(ListeCamion *l){
+    if (l->debut==NULL) {
+            printf("la liste est vide\n");
+            return;}
     ElementCamion* c=l->debut;
     while(c!=NULL){
         afficher_camion(c->data);
@@ -57,7 +59,7 @@ void ajouter_camion_en_tete(ListeCamion *l,ListeZone z){
     int rep=0;
     do
     {   c=saisir_camion();
-        while (rechercher_camion(l,c.id_cam)!=NULL || valider_zone_camion(z,c.id_zone)==0){
+        while (rechercher_camion(l,c.id_cam)!=NULL || valider_zoneZ(z,c.id_zone)==0){
                 printf("veuillez saisir un autre camion!\n");
                 c=saisir_camion();}
         e=(ElementCamion*)malloc(sizeof(ElementCamion));
@@ -74,7 +76,7 @@ void ajouter_camion_en_fin(ListeCamion *l,ListeZone z){
     int rep=0;
     do
     {   c=saisir_camion();
-        while (rechercher_camion(l,c.id_cam)!=NULL || valider_zone_camion(z,c.id_zone)==0){
+        while (rechercher_camion(l,c.id_cam)!=NULL || valider_zoneZ(z,c.id_zone)==0){
             printf("veuillez saisir un autre camion !\n");
             c=saisir_camion();}
         ElementCamion *e=(ElementCamion*)malloc(sizeof(ElementCamion));
@@ -163,7 +165,7 @@ void afficher_camion_par_zone(ListeCamion *l, int id_zone){
             printf("La liste est vide\n");
             return;}
     if (valider_zone_camion(l,id_zone)==0) {
-            printf("cette zone est introuvable !!");
+            printf(" aucunn camion dans cette zone !!");
             return;}
     ElementCamion *parc=l->debut;
     while (parc!= NULL){
@@ -178,7 +180,7 @@ void afficher_camion_filtres_par_zones(ListeZone *lz,ListeCamion *lc){
             return;}
     ElementZone* parc=lz->debut;
     while(parc!=NULL){
-        printf("--- les informations du camion dans la zone identifie par %d ---\n", parc->data.id_zone);
+        printf("--- les informations des camions dans la zone %d ---\n", parc->data.id_zone);
         afficher_camion_par_zone(lc,parc->data.id_zone);
         parc=parc->suiv;}
 }
@@ -192,4 +194,45 @@ Camion *chercher_camion_disponible(ListeCamion *l){
             return &(parc->data);}
         parc = parc->suiv;}
     return NULL;
+}
+void  modifier_camion(ListeCamion *l, int id_cam){
+    if (l->debut==NULL) {
+            printf("la liste est vide !\n");
+            return;}
+    ElementCamion *e=chercher_ElementCamion(l,id_cam);
+    if (e==NULL) {
+            printf("aucun camion existant");
+            return;}
+    int choix;
+    printf("1. modifier la matricule du camion\n ");
+    printf("2. modifier le maximuim d'occupation\n");
+    printf("3. modifier la valeur d'occupation actuelle\n");
+    printf("4. modfidier la zone du camion\n" );
+    printf("5. modfidier l'etat  du camion\n" );
+    printf("Donner votre choix: ");
+    scanf("%d", &choix);
+    switch (choix){
+        case 1:{
+            printf("saisir la nouvelle matricule =");
+            scanf("%19s",e->data.matricule);
+            break;}
+        case 2:{
+            printf("saisir le nouvel maximuim d'occupation =");
+            scanf("%f",&e->data.max_occup_cam);
+                break;}
+        case 3:{
+            printf("saisir la nouvelle valeur d'occupation actuelle =");
+            scanf("%f",&e->data.val_occup_cam);}
+            break;
+        case 4:{
+            printf("saisir la nouvelle zone =");
+            scanf("%d",&e->data.id_zone);}
+            break;
+        case 5:{
+            printf("saisir le nouvel etat = ");
+            scanf("%d",&e->data.etat_dispo);
+            break;}
+        default:{
+            printf("choix errone!\n");}
+    }
 }
