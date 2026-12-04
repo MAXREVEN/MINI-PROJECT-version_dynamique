@@ -162,7 +162,7 @@ void afficher_camion_par_zone(ListeCamion *l, int id_zone){
     if (l->debut==NULL) {
             printf("La liste est vide\n");
             return;}
-    if (valide_zone_camion(l,id_zone)==0) {
+    if (valider_zone_camion(l,id_zone)==0) {
             printf("cette zone est introuvable !!");
             return;}
     ElementCamion *parc=l->debut;
