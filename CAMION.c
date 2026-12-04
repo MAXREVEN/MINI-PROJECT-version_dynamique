@@ -107,7 +107,7 @@ void ajouter_camion(ListeCamion *l,ListeZone z){
     }
 }
 ElementCamion *chercher_ElementCamion(ListeCamion *l,int id_cam){
-    if (l->debute==NULL) printf("la liste est vide\n");
+    if (l->debut==NULL) printf("la liste est vide\n");
     ElementCamion *parc=l->debut;
     while(parc!=NULL){
         if (parc->data.id_cam==id_cam) return parc;
@@ -161,7 +161,7 @@ void afficher_camion_par_zone(ListeCamion *l, int id_zone){
     if (l->debut==NULL) {
             printf("La liste est vide\n");
             return;}
-    if (valide_zone(l,id_zone)==0) {
+    if (valide_zone_camion(l,id_zone)==0) {
             printf("cette zone est introuvable !!");
             return;}
     ElementCamion *parc=l->debut;
@@ -184,7 +184,7 @@ void afficher_camion_filtres_par_zones(ListeZone *lz,ListeCamion *lc){
 Camion *chercher_camion_disponible(ListeCamion *l){
     if (l->debut==NULL){
             printf("la liste est vide\n");
-            return;}
+            return NULL;}
     ElementCamion *parc=l->debut;
     while (parc!=NULL){
         if (parc->data.etat_dispo== 1){
