@@ -89,17 +89,20 @@ void ajout_Conteneur_selon_max_occup(ListeConteneur*lc,Conteneur c){
     }
 }  
 void  ajouter_conteneur(ListeConteneur *lc,Conteneur c){
-    int choix;
-    printf ("1. ajout en tete\n");
-    printf ("2. ajout en queue\n");
-    printf ("3. ajout selon maximum d'occupation\n");
-    scanf("%d",&choix);
-    switch (choix)
-    {
+    if (valide_zoneC(lc,c.id_zone)==1) printf("conteneur exist !\n");
+    else{
+      int choix;
+      printf ("1. ajout en tete\n");
+      printf ("2. ajout en queue\n");
+      printf ("3. ajout selon maximum d'occupation\n");
+      scanf("%d",&choix);
+      switch (choix)
+      {
         case 1: ajout_en_tete(lc,c);break;
         case 2: ajout_en_queue(lc,c);break;
         case 3: ajout_Conteneur_selon_max_occup(lc,c);break;
         default: printf("choix invalide!\n");
+      }
     }
 }
 ElementConteneur* chercher_conteneur(ListeConteneur *lc,Conteneur c){
