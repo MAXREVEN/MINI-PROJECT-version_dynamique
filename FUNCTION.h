@@ -97,7 +97,7 @@ Camion saisir_camion();
 void afficher_camion(Camion c);
 Camion *rechercher_camion(ListeCamion *l, int id);
 void initialiser_liste_Camion(ListeCamion *l);
-void afficher_Camion(ListeCamion *l);
+void afficher_Camions(ListeCamion *l);
 void ajouter_camion_en_tete(ListeCamion *l, ListeZone z);
 void ajouter_camion_en_fin(ListeCamion *l, ListeZone z);
 void ajouter_camion(ListeCamion *l);
