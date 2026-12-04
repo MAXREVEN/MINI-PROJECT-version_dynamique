@@ -116,7 +116,6 @@ void ajoutZone_en_debut(ListeZone*lz,Zone z);
 void ajoutZone_en_fin(ListeZone*lz,Zone z);
 void ajouter_zone(ListeZone *lz, Zone z);
 int valider_zoneZ(ListeZone*lz,Zone z);
-int zone_existe(ListeZone *l,int id_zone);
 void supprimer_zone(ListeZone *lz, Zone z);
 void afficher_Zone(Zone z);
 void afficher_ListeZone(ListeZone *lz);
