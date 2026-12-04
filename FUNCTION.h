@@ -80,6 +80,7 @@ typedef struct ElementCollecte *ListeCollecte ;
 
 
 Conteneur saisir_conteneur();
+void init_ListeConteneur(ListeConteneur* lc);
 void ajout_en_tete(ListeConteneur *lc,Conteneur c);
 void ajout_en_queue(ListeConteneur *lc,Conteneur c);
 void ajout_Conteneur_selon_max_occup(ListeConteneur*lc,Conteneur c);
