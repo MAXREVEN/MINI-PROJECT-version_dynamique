@@ -21,6 +21,7 @@ Camion saisir_camion(){
 
 void afficher_camion(Camion c){
         printf("l'id du camion : %d\n",c.id_cam);
+        printf("matricule : %19s\n",c.matricule);
         printf("la valeur maximale d'occupation : %.2f\n",c.max_occup_cam);
         printf("la valeur d'occupation actuelle : %.2f\n",c.val_occup_cam);
         printf("la zone du camion : %d\n",c.id_zone);
