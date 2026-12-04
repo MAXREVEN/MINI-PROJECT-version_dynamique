@@ -176,3 +176,67 @@ void liberer_ListeConteneur(ListeConteneur* lc){
     free(tmp);
     liberer_ListeConteneur(lc);
 } 
+void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
+    if (lc->debut==NULL) {
+            printf("la liste est vide !\n");
+            return;}
+    ElementConteneur *e=chercher_conteneur(lc,id_cont);
+    if (e==NULL) {
+            printf("aucun camion existant !");
+            return;}
+    int choix;
+    printf("1. modifier l'emplacement de conteneur\n ");
+    printf("2. modifier le maximuim d'occupation\n");
+    printf("3. modifier la valeur d'occupation actuelle\n");
+    printf("4. modifier la valeur notif actuelle\n");
+    printf("5. modfidier la zone du conteneur\n" );
+    printf("6. modfidier l'etat  du conteneur\n" );
+    printf("Donner votre choix: ");
+    scanf("%d", &choix);
+    switch (choix){
+        case 1:{
+            printf("saisir le nouvelle emplacement =");
+            scanf(" %59[\n]",e->data.emplacement);
+            break;}
+        case 2:{
+            printf("saisir le nouvel maximuim d'occupation =");
+            scanf("%f",&e->data.max_occup_cont);
+                break;}
+        case 3:{
+            float nouvelle_val;
+            printf("saisir la nouvelle valeur d'occupation actuelle =");
+            scanf("%f",&nouvelle_val);
+            while (nouvelle_val < 0 || nouvelle_val > e->data.max_occup_cont) {
+                printf("l'occupation doit etre <= %.2f",e->data.max_occup_cont);
+                scanf("%f",&nouvelle_val);}
+            e->data.val_occup_cont=nouvelle_val;
+            break;}
+        case 4:{
+            float nouvelle_vale;
+            printf("saisir la nouvelle valeur notif d'occupation actuelle =");
+            scanf("%f",&nouvelle_vale);
+            while (nouvelle_vale < 0 || nouvelle_vale > e->data.max_occup_cont) {
+                printf("l'occupation doit etre <= %.2f",e->data.max_occup_cont);
+                scanf("%f",&nouvelle_vale);}
+            e->data.val_notif_cont=nouvelle_val;
+            break;}   
+        case 5:{
+            Zone nouvelle_zone;
+            printf("saisir la nouvelle zone =");
+            scanf("%d",&nouvelle_zone.id_zone);
+            if (valider_zoneZ(lz,nouvelle_zone.id_zone)==1) e->data.id_zone=nouvelle_zone.id_zone;
+            printf("aucune zone existante !");
+            break;}
+        case 6:{
+            int nouvel_etat;
+            printf("saisir le nouvel etat =");
+            scanf("%d",&nouvel_etat);
+            while (nouvel_etat!=0 && nouvel_etat!=1){
+                    printf("l'etat doit etre 0 ou 1");
+                    scanf("%d",&nouvel_etat);}
+            e->data.etat=nouvel_etat;
+            break;}
+        default:{
+            printf("choix errone!\n");}
+    }
+}
