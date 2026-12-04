@@ -109,6 +109,7 @@ int valider_zone_camion(ListeCamion *l, int id_zone);
 void afficher_camion_par_zone(ListeCamion *l, int id_zone);
 void afficher_camion_filtres_par_zones(ListeZone *lz, ListeCamion *lc);
 Camion *chercher_camion_disponible(ListeCamion *l);
+void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam);
 
 Zone saisir_zone();
 void init_ListeZone(ListeZone* lz);
