@@ -41,7 +41,7 @@ void ajoutZone_en_fin(ListeZone*lz,Zone z){
     }
 }
 int valider_zoneZ(ListeZone *lz,Zone z){
-    if (lz->suiv == NULL) return 1;
+    if (lz->debut == NULL) return 1;
     ElementZone* parc;
     parc=lz->debut;
     while (parc!=NULL){

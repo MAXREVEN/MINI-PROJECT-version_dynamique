@@ -108,12 +108,12 @@ void  ajouter_conteneur(ListeConteneur *lc,Conteneur c){
       }
     }
 }
-ElementConteneur* chercher_conteneur(ListeConteneur *lc,Conteneur c){
+ElementConteneur* chercher_conteneur(ListeConteneur *lc,int id_cont){
     if (lc->debut==NULL) return NULL;
     else {
         ElementConteneur* parc=lc->debut;
         while (parc!=NULL){
-            if (parc->data.id_cont==c.id_cont){
+            if (parc->data.id_cont==id_cont){
                 return parc;
             }
             parc=parc->suiv;
@@ -121,8 +121,8 @@ ElementConteneur* chercher_conteneur(ListeConteneur *lc,Conteneur c){
         return parc;
     }
 }
-void  supprimer_conteneur(ListeConteneur *lc,Conteneur c){
-    ElementConteneur* ptr=chercher_conteneur(lc,c);
+void  supprimer_conteneur(ListeConteneur *lc,int id_cont){
+    ElementConteneur* ptr=chercher_conteneur(lc,id_cont);
     if (lc->debut==NULL) return;
     if (lc->debut==ptr) lc->debut=ptr->suiv;
     else {
@@ -218,13 +218,13 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
             while (nouvelle_vale < 0 || nouvelle_vale > e->data.max_occup_cont) {
                 printf("l'occupation doit etre <= %.2f",e->data.max_occup_cont);
                 scanf("%f",&nouvelle_vale);}
-            e->data.val_notif_cont=nouvelle_val;
+            e->data.val_notif_cont=nouvelle_vale;
             break;}
         case 5:{
             Zone nouvelle_zone;
             printf("saisir la nouvelle zone =");
             scanf("%d",&nouvelle_zone.id_zone);
-            if (valider_zoneZ(lz,nouvelle_zone.id_zone)==1) e->data.id_zone=nouvelle_zone.id_zone;
+            if (zone_existe(lz,nouvelle_zone.id_zone)==1) e->data.id_zone=nouvelle_zone.id_zone;
             printf("aucune zone existante !");
             break;}
         case 6:{

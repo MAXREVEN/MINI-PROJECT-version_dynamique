@@ -51,7 +51,7 @@ int main()
                     case 1:{
                         init_ListeConteneur(&lcont);
                         int reponse=0;
-                        do 
+                        do
                         {
                         Conteneur c;
                         c=saisir_conteneur();
@@ -77,16 +77,16 @@ int main()
                     break;
                 }
                 case 2:
-                {
+                {   int id;
                     scanf("%i",&id);
                     modifier_conteneur(&lcont,&lz,id);
                     break;
                 }
                 case 3:
                 {
-                    Conteneur c;
-                    c=saisir_conteneur();
-                    supprimer_conteneur(&lcont,c);
+                    int id_cont;
+                    scanf("%i",&id_cont);
+                    supprimer_conteneur(&lcont,id_cont);
                     break;
                 }
                 case 4:
@@ -158,7 +158,7 @@ int main()
                     printf("choix errone!\n");
             }
             break;
-        } 
+        }
         case 3:
         {
             run = 1;
