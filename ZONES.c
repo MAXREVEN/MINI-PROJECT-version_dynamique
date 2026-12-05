@@ -40,23 +40,23 @@ void ajoutZone_en_fin(ListeZone*lz,Zone z){
         parc->suiv=NULL;
     }
 }
-int valider_zoneZ(ListeZone*lz,Zone z){
+int valider_zoneZ(ListeZone *lz,Zone z){
     if (lz->suiv == NULL) return 1;
     ElementZone* parc;
     parc=lz->debut;
     while (parc!=NULL){
-        if (z.id_zone==parc->data->id_zone) return 0;
+        if (z.id_zone==parc->data.id_zone) return 0;
         parc=parc->suiv;
     }
     return 1;
 }
 void ajouter_zone(ListeZone*lz,Zone z){
-    if (valider_zoneZ(lz,z)==0) printf("Existed Zone!\n");7
+    if (valider_zoneZ(lz,z)==0) printf("Existed Zone!\n");
     else
     {
         int choix;
-        printf("choix d'ajout: \n"); // 1 for ajout en debut 2 for ajout en fin 
-        scanf("%d"&choix);
+        printf("choix d'ajout: \n"); // 1 for ajout en debut 2 for ajout en fin
+        scanf("%d",&choix);
         switch(choix)
         {
             case 1: ajoutZone_en_debut(lz,z);break;
@@ -65,10 +65,10 @@ void ajouter_zone(ListeZone*lz,Zone z){
         }
     }
 }
-void supp_zone_Z(lz,z){
+void suppr_zone_Z(ListeZone *lz,Zone z){
     ElementZone* parc=lz->debut;
     while (parc!=NULL){
-        if (parc->data->id_zone==z.id_zone){
+        if (parc->data.id_zone==z.id_zone){
             ElementZone* tmp;
             tmp=parc;
             parc=parc->suiv;
@@ -79,9 +79,9 @@ void supp_zone_Z(lz,z){
 }
 void supprimer_zone(ListeZone *lz, Zone z){
     if (lz->debut==NULL) return;
-    if (valide_zoneZ(lz,z)==1) printf("Inexisted Zone!\n");
+    if (valider_zoneZ(lz,z)==1) printf("Inexisted Zone!\n");
     else {
-        supp_zone_Z(lz,z);
+        suppr_zone_Z(lz,z);
     }
 }
 void afficher_Zone(Zone z){
