@@ -6,8 +6,6 @@
 #include <string.h>
 #include <time.h>
 
-
-
 typedef struct
 {
     int id_zone;
@@ -74,11 +72,6 @@ typedef struct ListeCollecte{
     ElementCollecte* debut;
 }ListeCollecte;
 
-
-
-typedef struct ElementCollecte *ListeCollecte ;
-
-
 Conteneur saisir_conteneur();
 void init_ListeConteneur(ListeConteneur* lc);
 void ajout_en_tete(ListeConteneur *lc,Conteneur c);
@@ -86,8 +79,8 @@ void ajout_en_queue(ListeConteneur *lc,Conteneur c);
 void ajout_Conteneur_selon_max_occup(ListeConteneur*lc,Conteneur c);
 void  ajouter_conteneur(ListeConteneur *lc,Conteneur c);
 void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont);
-void  supprimer_conteneur(ListeConteneur *lc,Conteneur c);
-ElementConteneur *chercher_conteneur(ListeConteneur *lc, Conteneur c);
+void  supprimer_conteneur(ListeConteneur *lc,int id_cont);
+ElementConteneur *chercher_conteneur(ListeConteneur *lc, int id_cont);
 int valide_zoneC(ListeConteneur* lc,int idz);
 void afficher_conteneur(Conteneur c);
 void afficher_conteneurs(ListeConteneur *lc);
@@ -102,7 +95,7 @@ void initialiser_liste_Camion(ListeCamion *l);
 void afficher_Camions(ListeCamion *l);
 void ajouter_camion_en_tete(ListeCamion *l, ListeZone *z);
 void ajouter_camion_en_fin(ListeCamion *l, ListeZone *z);
-void ajouter_camion(ListeCamion *l);
+void ajouter_camion(ListeCamion *l,ListeZone *z);
 ElementCamion *chercher_ElementCamion(ListeCamion *l, int id_cam);
 void supprimer_camion_tete(ListeCamion *l);
 void supprimer_camion_fin(ListeCamion *l);
@@ -119,6 +112,7 @@ void ajoutZone_en_debut(ListeZone*lz,Zone z);
 void ajoutZone_en_fin(ListeZone*lz,Zone z);
 void ajouter_zone(ListeZone *lz, Zone z);
 int valider_zoneZ(ListeZone*lz,Zone z);
+void suppr_zone_Z(ListeZone *lz,Zone z);
 int zone_existe(ListeZone *l,int id_zone);
 void supprimer_zone(ListeZone *lz, Zone z);
 void afficher_Zone(Zone z);
