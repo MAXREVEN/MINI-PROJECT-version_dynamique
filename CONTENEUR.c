@@ -3,7 +3,7 @@
 #include <string.h>
 #include "FUNCTION.h"
 /*====================================================
-                  CONTENEUR                           
+                  CONTENEUR
 ====================================================== */
 Conteneur saisir_conteneur(){
     Conteneur c;
@@ -67,7 +67,7 @@ void ajout_en_queue(ListeConteneur *lc,Conteneur c){
         ElementConteneur* courant=lc->debut;
         while(courant!=NULL)
         {
-            courant=courant->suiv;    
+            courant=courant->suiv;
         }
         courant->suiv=n;
     }
@@ -77,20 +77,20 @@ void ajout_Conteneur_selon_max_occup(ListeConteneur*lc,Conteneur c){
     n=(ElementConteneur*)malloc(sizeof(ElementConteneur));
     n->data=c;
     if (lc->debut==NULL) lc->debut=n;
-    else if (lc->debut->suiv==NULL && lc->debut->max_occup_cont > c.max_occup_cont){
+    else if (lc->debut->suiv==NULL && lc->debut->data.max_occup_cont > c.max_occup_cont){
         n->suiv=lc->debut;
         lc->debut=n;
     }
     else {
         ElementConteneur*parc=lc->debut,*preced;
-        while (parc!=NULL && parc->data->max_occup_cont<=c.max_occup_cont){
+        while (parc!=NULL && parc->data.max_occup_cont<=c.max_occup_cont){
             preced=parc;
             parc=parc->suiv;
         }
         preced->suiv=n;
         n->suiv=parc;
     }
-}  
+}
 void  ajouter_conteneur(ListeConteneur *lc,Conteneur c){
     if (valide_zoneC(lc,c.id_zone)==1) printf("conteneur exist !\n");
     else{
@@ -113,15 +113,15 @@ ElementConteneur* chercher_conteneur(ListeConteneur *lc,Conteneur c){
     else {
         ElementConteneur* parc=lc->debut;
         while (parc!=NULL){
-            if (parc->data->id_cont==c.id_cont){
+            if (parc->data.id_cont==c.id_cont){
                 return parc;
             }
-            parc=parc->suiv
+            parc=parc->suiv;
         }
         return parc;
     }
 }
-void  supprimer_conteneur(ListeConteneur *lc,Conteneur c){ 
+void  supprimer_conteneur(ListeConteneur *lc,Conteneur c){
     ElementConteneur* ptr=chercher_conteneur(lc,c);
     if (lc->debut==NULL) return;
     if (lc->debut==ptr) lc->debut=ptr->suiv;
@@ -135,24 +135,24 @@ void  supprimer_conteneur(ListeConteneur *lc,Conteneur c){
     free(ptr);
 }
 int valide_zoneC(ListeConteneur* lc,int idz){    //0 for inexisted Zone 1 for existed Zone
-    if (lc->debut==NULL) return 0;   
+    if (lc->debut==NULL) return 0;
     else {
         ElementConteneur* courant=lc->debut;
         while(courant!= NULL)
         {
-            if (courant->data->id_zone == idz)
+            if (courant->data.id_zone == idz)
                 return 1;
             courant=courant->suiv;
         }
         return 0;
     }
-}    
+}
 void afficher_conteneur_par_zone(ListeConteneur *lc, Zone z){
     if (valide_zoneC(lc,z.id_zone)==0) printf ("Inexisted Zone!\n");
     else {
         ElementConteneur* parc=lc->debut;
         while (parc!=NULL){
-            if (parc->data->id_zone==z.id_zone) afficher_conteneur(parc->data);
+            if (parc->data.id_zone==z.id_zone) afficher_conteneur(parc->data);
             parc=parc->suiv;
         }
     }
@@ -175,7 +175,7 @@ void liberer_ListeConteneur(ListeConteneur* lc){
     lc->debut=lc->debut->suiv;
     free(tmp);
     liberer_ListeConteneur(lc);
-} 
+}
 void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
     if (lc->debut==NULL) {
             printf("la liste est vide !\n");
@@ -219,7 +219,7 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
                 printf("l'occupation doit etre <= %.2f",e->data.max_occup_cont);
                 scanf("%f",&nouvelle_vale);}
             e->data.val_notif_cont=nouvelle_val;
-            break;}   
+            break;}
         case 5:{
             Zone nouvelle_zone;
             printf("saisir la nouvelle zone =");
