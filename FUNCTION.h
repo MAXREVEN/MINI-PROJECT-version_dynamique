@@ -127,6 +127,11 @@ void dech_camion(ListeCamion *l);
 void hist_collecte(ListeCollecte *l);
 int  ajouter_collecte(ListeCollecte *l, Collecte c);
 
+ListeConteneur copier_liste_conteneur(ListeConteneur l);
+void trier_Listeconteneur(ListeConteneur *l);
+void liste_prioritaire(ListeConteneur l);
+float historique_collecte_conteneur(ListeCollecte *lco, int id_cont);
+void stat_par_zone(ListeZone *lz, ListeCollecte *lco, ListeConteneur *lc);
 void afficher_conteneurs_alerte(ListeConteneur *l);
 void stats_par_zone(ListeZone *lz, ListeConteneur *lc, ListeCollecte *lcoll);
 void stats_par_camion(ListeCamion *lcam, ListeCollecte *lcoll);
