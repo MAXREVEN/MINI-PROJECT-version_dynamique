@@ -4,6 +4,7 @@
 #include <time.h>
 #include <windows.h>
 #include "FUNCTION.h"
+#include "STAT.h"
 
 int main()
 {
