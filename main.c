@@ -192,7 +192,7 @@ int main()
             }
             break;
         }
-        /*case 4:
+        case 4:
         {
             run = 1;
             while (run)
@@ -230,7 +230,7 @@ int main()
                 }
                 case 4:
                 {
-                    afficher_conteneur(tabcont);
+                    recherche_cam_cont(lcont,lcam)
                     break;
                 }
                 case 0:
@@ -239,7 +239,7 @@ int main()
                 }
             }
             break;
-        }*/
+        }
         case 0:
             exit(0);
         default:
