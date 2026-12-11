@@ -222,7 +222,7 @@ int main()
                     stats_par_camion(&lcam, &lcoll);
                     break;
                 }
-                case 3:
+                case 4:
                 {
                     int choix;
                     printf("1.tri liste de zone\n");
@@ -239,7 +239,7 @@ int main()
                     }
                     break;
                 }
-                case 4:
+                case 5:
                 {
                     recherche_cam_cont(lcont,lcam)
                     break;
