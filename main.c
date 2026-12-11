@@ -219,12 +219,24 @@ int main()
                 }
                 case 3:
                 {
-                    supp_conteneur(tabcont);
+                    stats_par_camion(&lcam, &lcoll);
                     break;
                 }
                 case 3:
                 {
-                    supp_conteneur(tabcont);
+                    int choix;
+                    printf("1.tri liste de zone\n");
+                    printf("2.tri liste de conteneurs\n");
+                    printf("3.tri liste de camions\n");
+                    printf("4.tri liste de collecte\n");
+                    scanf("%d",&choix);
+                    switch(choix){
+                        case 1: trier_zones(&lz, int critere, int ordre);break;
+                        case 2: trier_conteneurs(&lcont, int critere, int ordre);break;
+                        case 3: trier_camions(&lcam, int critere, int ordre);break;
+                        case 4: trier_collectes(&lcoll, int critere, int ordre);break;
+                        default: printf("choix invalide!\n"); 
+                    }
                     break;
                 }
                 case 4:
