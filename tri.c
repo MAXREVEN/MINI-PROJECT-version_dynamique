@@ -37,9 +37,7 @@
 #define COLL_CONT         3
 #define COLL_CAM          4
 
-/* ============================================================
- *  ZONES
- * ============================================================ */
+
 
 void trier_zones(ListeZone *lz, int critere, int ordre)
 {
