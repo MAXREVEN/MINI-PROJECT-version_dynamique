@@ -210,12 +210,12 @@ int main()
                 {
                 case 1:
                 {
-                    ajout_conteneur(tabcont);
+                    liste_prioritaire(lcont);
                     break;
                 }
                 case 2:
                 {
-                    mod_conteneur(tabcont);
+                    stat_par_zone(&lz, &lcoll, &lcont);
                     break;
                 }
                 case 3:
