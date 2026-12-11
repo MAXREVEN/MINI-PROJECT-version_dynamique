@@ -4,7 +4,6 @@
 #include <time.h>
 #include <windows.h>
 #include "FUNCTION.h"
-#include "STAT.h"
 
 void recherche_cam_cont(ListeConteneur lcont,ListeCamion lcam)
 {
