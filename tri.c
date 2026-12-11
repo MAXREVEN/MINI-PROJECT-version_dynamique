@@ -4,7 +4,44 @@
 
 
 
-void trier_zones(ListeZone *lz, CritereZone critere, OrdreTri ordre)
+
+
+#define TRI_ASC  0
+#define TRI_DESC 1
+
+
+#define ZONE_ID           0
+#define ZONE_NOM          1
+#define ZONE_DESCRIPTION  2
+
+
+#define CONT_ID           0
+#define CONT_EMPLACEMENT  1
+#define CONT_TAUX         2
+#define CONT_OCCUPATION   3
+#define CONT_ZONE         4
+#define CONT_ETAT         5
+
+
+#define CAM_ID            0
+#define CAM_MATRICULE     1
+#define CAM_TAUX          2
+#define CAM_CHARGE        3
+#define CAM_ZONE          4
+#define CAM_DISPONIBILITE 5
+
+
+#define COLL_ID           0
+#define COLL_DATE         1
+#define COLL_VOLUME       2
+#define COLL_CONT         3
+#define COLL_CAM          4
+
+/* ============================================================
+ *  ZONES
+ * ============================================================ */
+
+void trier_zones(ListeZone *lz, int critere, int ordre)
 {
     if (lz == NULL || lz->debut == NULL || lz->debut->suiv == NULL) return;
 
@@ -15,7 +52,7 @@ void trier_zones(ListeZone *lz, CritereZone critere, OrdreTri ordre)
         ElementZone *p = lz->debut;
         
         while (p != courant) {
-            int r = 0;   /* r < 0 : p avant courant ; r > 0 : p apres courant */
+            int r = 0;  
             switch (critere) {
                 case ZONE_ID:
                     r = p->data.id_zone - courant->data.id_zone;
@@ -44,7 +81,7 @@ void trier_zones(ListeZone *lz, CritereZone critere, OrdreTri ordre)
 
 
 
-void trier_conteneurs(ListeConteneur *lc, CritereConteneur critere, OrdreTri ordre)
+void trier_conteneurs(ListeConteneur *lc, int critere, int ordre)
 {
     if (lc == NULL || lc->debut == NULL || lc->debut->suiv == NULL) return;
 
@@ -53,7 +90,6 @@ void trier_conteneurs(ListeConteneur *lc, CritereConteneur critere, OrdreTri ord
         ElementConteneur *suivantCourant = courant->suiv;
 
         ElementConteneur *p = lc->debut;
-        
         while (p != courant) {
             int r = 0;
             switch (critere) {
@@ -87,7 +123,6 @@ void trier_conteneurs(ListeConteneur *lc, CritereConteneur critere, OrdreTri ord
             if (r > 0) break;
             p = p->suiv;
         }
-        
         while (p != courant) {
             Conteneur temp = p->data;
             p->data = courant->data;
@@ -100,7 +135,7 @@ void trier_conteneurs(ListeConteneur *lc, CritereConteneur critere, OrdreTri ord
 
 
 
-void trier_camions(ListeCamion *lcam, CritereCamion critere, OrdreTri ordre)
+void trier_camions(ListeCamion *lcam, int critere, int ordre)
 {
     if (lcam == NULL || lcam->debut == NULL || lcam->debut->suiv == NULL) return;
 
@@ -109,7 +144,6 @@ void trier_camions(ListeCamion *lcam, CritereCamion critere, OrdreTri ordre)
         ElementCamion *suivantCourant = courant->suiv;
 
         ElementCamion *p = lcam->debut;
-        
         while (p != courant) {
             int r = 0;
             switch (critere) {
@@ -143,7 +177,6 @@ void trier_camions(ListeCamion *lcam, CritereCamion critere, OrdreTri ordre)
             if (r > 0) break;
             p = p->suiv;
         }
-        
         while (p != courant) {
             Camion temp = p->data;
             p->data = courant->data;
@@ -156,7 +189,7 @@ void trier_camions(ListeCamion *lcam, CritereCamion critere, OrdreTri ordre)
 
 
 
-void trier_collectes(ListeCollecte *l, CritereCollecte critere, OrdreTri ordre)
+void trier_collectes(ListeCollecte *l, int critere, int ordre)
 {
     if (l == NULL || l->debut == NULL || l->debut->suiv == NULL) return;
 
@@ -165,7 +198,6 @@ void trier_collectes(ListeCollecte *l, CritereCollecte critere, OrdreTri ordre)
         ElementCollecte *suivantCourant = courant->suiv;
 
         ElementCollecte *p = l->debut;
-       
         while (p != courant) {
             int r = 0;
             switch (critere) {
@@ -202,7 +234,6 @@ void trier_collectes(ListeCollecte *l, CritereCollecte critere, OrdreTri ordre)
             if (r > 0) break;
             p = p->suiv;
         }
-        
         while (p != courant) {
             Collecte temp = p->data;
             p->data = courant->data;
@@ -214,5 +245,14 @@ void trier_collectes(ListeCollecte *l, CritereCollecte critere, OrdreTri ordre)
 }
 
 
-  
+
+void trier_conteneurs_taux(ListeConteneur *l)
+{
+    trier_conteneurs(l, CONT_TAUX, TRI_DESC);   
+}
+
+void trier_collectes_date(ListeCollecte *l)
+{
+    trier_collectes(l, COLL_DATE, TRI_ASC);     
+}
 
