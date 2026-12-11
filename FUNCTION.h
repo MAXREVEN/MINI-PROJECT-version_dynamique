@@ -150,4 +150,10 @@ int charger_collectes(ListeCollecte *l, const char *nom_fichier);
 
 void recherche_cam_cont(ListeConteneur lcont,ListeCamion lcam);
 
+void stats_par_camion(ListeCamion *lcam, ListeCollecte *lcoll);
+void trier_zones(ListeZone *lz, int critere, int ordre);
+void trier_conteneurs(ListeConteneur *lc, int critere, int ordre);
+void trier_camions(ListeCamion *lcam, int critere, int ordre);
+void trier_collectes(ListeCollecte *l, int critere, int ordre);
+
 #endif
