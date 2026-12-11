@@ -2,9 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "FUNCTION.h"
-/*====================================================
-                  CONTENEUR
-====================================================== */
+
 Conteneur saisir_conteneur(){
     Conteneur c;
     printf("saisir l'id du conteneur =");
