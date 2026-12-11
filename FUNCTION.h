@@ -148,4 +148,6 @@ int charger_conteneurs(ListeConteneur *l, const char *nom_fichier);
 int charger_camions(ListeCamion *l, const char *nom_fichier);
 int charger_collectes(ListeCollecte *l, const char *nom_fichier);
 
+void recherche_cam_cont(ListeConteneur lcont,ListeCamion lcam);
+
 #endif
