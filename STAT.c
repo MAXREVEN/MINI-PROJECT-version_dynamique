@@ -70,7 +70,7 @@ void stat_par_zone(ListeZone *lz, ListeCollecte *lco, ListeConteneur *lc){
     for (ElementZone *e=lz->debut; e!=NULL; e=e->suiv){
         float somme_occup=0,somme_max=0,volume=0;
         int nb=0;
-        for (ElementConteneur *c=Lc->debut; c!=NULL; c=c->suiv){
+        for (ElementConteneur *c=lc->debut; c!=NULL; c=c->suiv){
             if (c->data.id_zone==e->data.id_zone){
                 somme_occup+=c->data.val_occup_cont;
                 somme_max+=c->data.max_occup_cont;
