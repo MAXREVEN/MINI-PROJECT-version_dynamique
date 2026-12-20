@@ -34,7 +34,7 @@ void trier_Listeconteneur(ListeConteneur *l){
             for (ElementConteneur *p=l->debut; p->suiv!=NULL ;p=p->suiv){
                 float a=(p->data.val_occup_cont/p->data.max_occup_cont);
                 float b=(p->suiv->data.val_occup_cont/p->suiv->data.max_occup_cont);
-                if (a<b || (a==b) && (p->data.val_occup_cont < p->suiv->data.val_occup_cont){
+                if (a<b || (a==b) && (p->data.val_occup_cont < p->suiv->data.val_occup_cont)){
                     Conteneur aux=p->data;
                     p->data=p->suiv->data;
                     p->suiv->data=aux;
