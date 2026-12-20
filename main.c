@@ -112,16 +112,17 @@ int main()
         {
             run = 1;
             while (run)
-            printf("1. Ajouter un camion\n");
-            printf("2. Modifier les informations d'un camion\n");
-            printf("3. Supprimer un camion\n");
-            printf("4. Afficher tous les camions et leur taux de remplissage\n");
-            printf("5. Afficher camions filtres par zones \n");
-            printf("0. precedent\n");
-            printf("Donner votre choix = ");
-            scanf("%d",&choix);
-            switch (choix)
             {
+                printf("1. Ajouter un camion\n");
+                printf("2. Modifier les informations d'un camion\n");
+                printf("3. Supprimer un camion\n");
+                printf("4. Afficher tous les camions et leur taux de remplissage\n");
+                printf("5. Afficher camions filtres par zones \n");
+                printf("0. precedent\n");
+                printf("Donner votre choix = ");
+                scanf("%d",&choix);
+                switch (choix)
+                {
                 case 1:
                     {
                         initialiser_liste_Camion(&lcam);
@@ -158,6 +159,7 @@ int main()
                     printf("choix errone!\n");
             }
             break;
+            {
         }
         case 3:
         {
@@ -241,7 +243,7 @@ int main()
                 }
                 case 5:
                 {
-                    recherche_cam_cont(lcont,lcam)
+                    recherche_cam_cont(lcont,lcam);
                     break;
                 }
                 case 0:
