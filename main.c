@@ -226,17 +226,29 @@ int main()
                 }
                 case 4:
                 {
-                    int choix;
+                    int choix,critere,ordre;
                     printf("1.tri liste de zone\n");
                     printf("2.tri liste de conteneurs\n");
                     printf("3.tri liste de camions\n");
                     printf("4.tri liste de collecte\n");
                     scanf("%d",&choix);
+                    printf("critere: ");
+                    scanf("%d",&critere);  // depends de choix precedent
+                    printf("\nordre: \n");
+                    scanf("%d",&ordre); // 0 asc et 1 dec
                     switch(choix){
-                        case 1: trier_zones(&lz, int critere, int ordre);break;
-                        case 2: trier_conteneurs(&lcont, int critere, int ordre);break;
-                        case 3: trier_camions(&lcam, int critere, int ordre);break;
-                        case 4: trier_collectes(&lcoll, int critere, int ordre);break;
+                        case 1: {
+                            trier_zones(&lz, critere, ordre);
+                            break;}
+                        case 2: {
+                            trier_conteneurs(&lcont, critere, ordre);
+                            break;}
+                        case 3: {
+                            trier_camions(&lcam, critere, ordre);
+                            break;}
+                        case 4: {
+                            trier_collectes(&lcoll, critere, ordre);
+                            break;}
                         default: printf("choix invalide!\n"); 
                     }
                     break;
