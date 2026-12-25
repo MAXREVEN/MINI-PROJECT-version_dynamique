@@ -5,22 +5,39 @@
 
 Conteneur saisir_conteneur(){
     Conteneur c;
-    printf("saisir l'id du conteneur =");
+    printf("saisir l'id du conteneur = ");
     scanf("%d",&c.id_cont);
-    printf("saisir l'emplacement du conteneur =");
+    printf("saisir l'emplacement du conteneur = ");
     scanf(" %59[^\n]",c.emplacement);
-    printf("saisir la valeur maximuim d'occupation =");
+    printf("saisir la valeur maximum d'occupation = ");
     scanf("%f",&c.max_occup_cont);
-    printf("saisir la valeur valeur seuil =");
+    while (c.max_occup_cont<=0){
+        printf("le maximum d'occupation doit etre strictement positif");
+        scanf("%f",&c.max_occup_cont);}
+    printf("saisir la valeur seuil = ");
     scanf("%f",&c.val_notif_cont);
-    printf("saisir la valeur d'occupation actuelle =");
+    while (c.val_notif_cont<0 || c.val_notif_cont>c.max_occup_cont) {
+        printf("la valeur seuil doit etre comprise entre 0 et %.2f", c.max_occup_cont);
+        scanf("%f",&c.val_notif_cont);}
+    printf("saisir la valeur d'occupation actuelle = ");
     scanf("%f",&c.val_occup_cont);
-    printf("saisir la id de zone =");
+    while (c.val_occup_cont < 0 || c.val_occup_cont > c.max_occup_cont) {
+        printf("l'occupation actuelle doit etre <= %.2f : ", c.max_occup_cont);
+        scanf("%f",&c.val_occup_cont);}
+    printf("saisir la id de zone = ");
     scanf("%d",&c.id_zone);
-    printf("saisir l'etat du conteneur =");
+    printf("saisir l'etat du conteneur");
     scanf("%d",&c.etat);
-    if (!((c.etat==0)&&(c.etat==1))) printf("invalide input!");
-    return c;}
+    while (c.etat!=0 && c.etat!=1) {
+        printf("l'etat doit etre 0 ou 1");
+        scanf("%d",&c.etat);}
+    printf("saisir les coordonnees du conteneur (x entre 0 et %f , y entre 0 et %f)= ",x_max,y_max);
+    scanf("%f\n%f",&c.x,&c.y);
+    while (c.x<0 || c.x>x_max || c.y<0 || c.y>y_max){
+        printf("coordonnees hors limites ! veuillez ressayez ");
+        scanf("%f\n%f",&c.x,&c.y);}
+    return c;
+}
 void afficher_conteneur(Conteneur c){
         printf("l'id du conteneur : %d\n",c.id_cont);
         printf("l'emplacement du conteneur : %59s\n",c.emplacement);
@@ -29,6 +46,7 @@ void afficher_conteneur(Conteneur c){
         printf("la valeur d'occupation actuelle : %.2f\n",c.val_occup_cont);
         printf("la zone du conteneur : %d\n",c.id_zone);
         printf("l'etat du conteneur : %d\n",c.etat);
+        printf("la position du conteneur : (%.2f,.2f)\n",c.x,c.y);
         if (c.val_occup_cont>=c.val_notif_cont){
             printf("----ALERTE !!! le taux d'occupation du conteneur identifie par l'id %d est trop eleve !! veuillez faire un vidage ---\n",c.id_cont);
         }
@@ -189,6 +207,7 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
     printf("4. modifier la valeur notif actuelle\n");
     printf("5. modfidier la zone du conteneur\n" );
     printf("6. modfidier l'etat  du conteneur\n" );
+    printf("7. modifier la position du conteneur\n");
     printf("Donner votre choix: ");
     scanf("%d", &choix);
     switch (choix){
@@ -234,7 +253,25 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
                     scanf("%d",&nouvel_etat);}
             e->data.etat=nouvel_etat;
             break;}
+        case 7:{
+            printf("saisir les coordonnees du conteneur (x entre 0 et %f, y entre 0 et %f)",x_max,y_max);
+            scanf("%f\n%f",&nouvel_x,&nouvel_y);
+            while (nouvel_x<0 || nouvel_x>x_max || nouvel_y<0 || nouvel_y>y_max){
+                    printf("coordonnees hors limites !");
+                    scanf("%f\n%f",&nouvel_x,&nouvel_y);}
+            e->data.x=nouvel_x;
+            e->data.y=nouvel_y;
+            break;}
         default:{
             printf("choix errone!\n");}
     }
 }
+
+Conteneur *rechercher_conteneur(ListeConteneur *l,int id_cont){
+    if (l==NULL || l->debut==NULL) return NULL;
+    ElementCamion *parc=l->debut;
+    while (parc!=NULL){
+        if (parc->data.id_cont==id_cont){
+            return &(parc->data);}
+        parc = parc->suiv;}
+    return NULL;

@@ -3,6 +3,7 @@
 #include <string.h>
 #include <time.h>
 #include "FUNCTION.h"
+#include <math.h>
 
 Camion saisir_camion(){
     Camion c;
@@ -27,6 +28,11 @@ Camion saisir_camion(){
     while (c.etat_dispo != 0 && c.etat_dispo != 1){  // 1=disponible , 0=occupe
         printf("l'etat doit etre 0 ou 1 ");
         scanf("%d",&c.etat_dispo);}
+    printf("saisir les coordonnees du camion (x entre 0 et %f, y entre 0 et %f)",x_max,y_max);
+    scanf("%f\n%f",&c.x,&c.y);
+    while (c.x < 0 || c.x > x_max || c.y < 0 || c.y > y_max) {
+        printf("coordonnees hors limites !");
+        scanf("%f\n%f", &c.x, &c.y);}
     return c;}
 
 void afficher_camion(Camion c){
@@ -36,6 +42,7 @@ void afficher_camion(Camion c){
         printf("la valeur d'occupation actuelle : %.2f\n",c.val_occup_cam);
         printf("la zone du camion : %d\n",c.id_zone);
         printf("l'etat du camion : %d\n",c.etat_dispo);
+        printf("la position du camion : (%.2f,.2f)\n",c.x,c.y);
         float t =(c.max_occup_cam>0)?c.val_occup_cam/c.max_occup_cam:0;
         printf("le taux de remplissage du camion :%.2f\n",t*100);
         if (t>=1){
@@ -228,6 +235,7 @@ void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam){
     printf("3. modifier la valeur d'occupation actuelle\n");
     printf("4. modfidier la zone du camion\n" );
     printf("5. modfidier l'etat  du camion\n" );
+    printf("6. modifier la position du camion\n");
     printf("Donner votre choix: ");
     scanf("%d", &choix);
     switch (choix){
@@ -264,7 +272,36 @@ void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam){
                     scanf("%d",&nouvel_etat);}
             e->data.etat_dispo=nouvel_etat;
             break;}
+        case 6:{
+            printf("saisir les coordonnees du camion (x entre 0 et %f, y entre 0 et %f)",x_max,y_max);
+            scanf("%f\n%f",&nouvel_x,&nouvel_y);
+            while (nouvel_x<0 || nouvel_x>x_max || nouvel_y<0 || nouvel_y>y_max){
+                    printf("coordonnees hors limites !");
+                    scanf("%f\n%f",&nouvel_x,&nouvel_y);}
+            e->data.x=nouvel_x;
+            e->data.y=nouvel_y;}
+            break;
         default:{
             printf("choix errone!\n");}
     }
+}
+
+float distance(float x1, float y1, float x2, float y2){ return sqrt((x1-x2)*(x1-x2)+(y1-y2)*(y1-y2));}
+
+Camion *chercher_camion_proche(ListeCamion *l,Conteneur c){
+    if (l==NULL) return NULL;
+    Camion *meilleur=NULL;
+    float d_min=distance(0,0,x_max,y_max);
+    ElementCamion *parc=l->debut;
+    while (parc!=NULL){
+        Camion *cam=&parc->data;
+        if (cam->etat_dispo==1 && cam->max_occup_cam-cam->val_occup_cam>=c.val_occup_cont){
+            float d=distance(cam->x,cam->y,c.x,c.y);
+            if (d<d_min){
+                meilleur=cam;
+                d_min =d;}
+        }
+        parc = parc->suiv;
+    }
+    return meilleur;
 }

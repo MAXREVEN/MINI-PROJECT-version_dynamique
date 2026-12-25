@@ -18,7 +18,8 @@ typedef struct {
     char emplacement[60];
     float max_occup_cont, val_notif_cont, val_occup_cont;
     int id_zone;
-    int etat;            // 0 = actif, 1 = hors service, ...
+    int etat;            // 0 = actif , 1 = hors service
+    float x,y;
 } Conteneur;
 
 typedef struct {
@@ -26,7 +27,8 @@ typedef struct {
     char matricule[20];
     float max_occup_cam, val_occup_cam;
     int id_zone;
-    int etat_dispo;      // 1 = disponible
+    int etat_dispo;      // 1 = disponible , 0 = indisponible
+    float x,y;
 } Camion;
 
 typedef struct {
@@ -81,6 +83,7 @@ void  ajouter_conteneur(ListeConteneur *lc,Conteneur c);
 void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont);
 void  supprimer_conteneur(ListeConteneur *lc,int id_cont);
 ElementConteneur *chercher_conteneur(ListeConteneur *lc, int id_cont);
+Conteneur *rechercher_conteneur(ListeConteneur *l,int id_cont);
 int valide_zoneC(ListeConteneur* lc,int idz);
 void afficher_conteneur(Conteneur c);
 void afficher_conteneurs(ListeConteneur *lc);
@@ -105,6 +108,8 @@ void afficher_camion_par_zone(ListeCamion *l, int id_zone);
 void afficher_camion_filtres_par_zones(ListeZone *lz, ListeCamion *lc);
 Camion *chercher_camion_disponible(ListeCamion *l);
 void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam);
+Camion *chercher_camion_proche(ListeCamion *l,Conteneur c);
+float distance(float x1, float y1, float x2, float y2);
 
 Zone saisir_zone();
 void init_ListeZone(ListeZone* lz);

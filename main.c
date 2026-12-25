@@ -4,6 +4,8 @@
 #include <time.h>
 #include <windows.h>
 #include "FUNCTION.h"
+#define x_max 100.0
+#define y_max 100.0
 
 int main()
 {
@@ -249,7 +251,7 @@ int main()
                         case 4: {
                             trier_collectes(&lcoll, critere, ordre);
                             break;}
-                        default: printf("choix invalide!\n"); 
+                        default: printf("choix invalide!\n");
                     }
                     break;
                 }

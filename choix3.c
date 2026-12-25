@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "FUNCTION.h"
+#include <math.h>
 
 void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll)
 {
@@ -21,13 +22,10 @@ void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll
         return;
     }
 
-    ElementConteneur *ec = lc->debut;
-    while (ec != NULL && ec->data.id_cont != id)
-        ec = ec->suiv;
-    if (ec == NULL) {
-        printf("conteneur invalide\n");
-        return;
-    }
+    Conteneur *c=rechercher_conteneur(lc,id);
+    if (c==NULL){
+        printf("Conteneur invalide\n");
+        return;}
 
     float vol = ec->data.val_occup_cont;
     if (vol == 0) {
@@ -35,22 +33,25 @@ void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll
         return;
     }
 
-    ElementCamion *ecam = lcam->debut;
+    /*ElementCamion *ecam = lcam->debut;
     while (ecam != NULL && !(ecam->data.etat_dispo == 1 && ecam->data.max_occup_cam - ecam->data.val_occup_cam >= vol))
         ecam = ecam->suiv;
     if (ecam == NULL) {
         printf("aucun camion disponible\n");
         return;
-    }
+    }*/
+   Camion *ca=chercher_camion_proche(lcam,*c);
+    if (ca==NULL) {
+        printf("Aucun camion disponible\n");
+        return;
 
     Collecte c = format(ec->data, ecam->data, vol);
     if (!ajouter_collecte(lcoll, c)) {
         printf("erreur lors de l'ajout de la collecte\n");
         return;
     }
-
-    ecam->data.val_occup_cam += vol;
-    ec->data.val_occup_cont = 0;
+    ca->val_occup_cam+=vol;
+    c->val_occup_cont = 0;
 }
 
 void dech_camion(ListeCamion *l)
