@@ -4,6 +4,8 @@
 #include <time.h>
 #include "FUNCTION.h"
 #include <math.h>
+#define x_max 100.0
+#define y_max 100.0
 
 Camion saisir_camion(){
     Camion c;
@@ -273,6 +275,7 @@ void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam){
             e->data.etat_dispo=nouvel_etat;
             break;}
         case 6:{
+            float nouvel_x,nouvel_y;
             printf("saisir les coordonnees du camion (x entre 0 et %f, y entre 0 et %f)",x_max,y_max);
             scanf("%f\n%f",&nouvel_x,&nouvel_y);
             while (nouvel_x<0 || nouvel_x>x_max || nouvel_y<0 || nouvel_y>y_max){

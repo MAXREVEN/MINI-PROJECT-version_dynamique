@@ -27,7 +27,7 @@ void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll
         printf("Conteneur invalide\n");
         return;}
 
-    float vol = ec->data.val_occup_cont;
+    float vol = lc->data.val_occup_cont;
     if (vol == 0) {
         printf("conteneur deja vide\n");
         return;
@@ -40,12 +40,12 @@ void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll
         printf("aucun camion disponible\n");
         return;
     }*/
-   Camion *ca=chercher_camion_proche(lcam,*c);
+    Camion *ca=chercher_camion_proche(lcam,*c);
     if (ca==NULL) {
         printf("Aucun camion disponible\n");
-        return;
+        return; }
 
-    Collecte c = format(ec->data, ecam->data, vol);
+    Collecte c = format(lc->data, lcam->data, vol);
     if (!ajouter_collecte(lcoll, c)) {
         printf("erreur lors de l'ajout de la collecte\n");
         return;

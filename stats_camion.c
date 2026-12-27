@@ -7,7 +7,7 @@
 void stats_par_camion(ListeCamion *lcam, ListeCollecte *lcoll)
 {
     float volume_global = 0.0f;
-    int   rotations_globales = 0;
+    int   rotations_globales=0;
 
     printf("\n===== STATISTIQUES PAR CAMION =====\n");
 
@@ -20,7 +20,7 @@ void stats_par_camion(ListeCamion *lcam, ListeCollecte *lcoll)
     for (ElementCamion *ec = lcam->debut; ec != NULL; ec = ec->suiv) {
         Camion *cam = &ec->data;
         float volume_total = 0.0f;
-        float charge_sim   = 0.0f;   
+        float charge_sim   = 0.0f;
         int   nb_collectes = 0;
         int   nb_rotations = 0;
 

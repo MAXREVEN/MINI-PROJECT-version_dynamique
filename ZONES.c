@@ -20,7 +20,10 @@ void ajoutZone_en_debut(ListeZone*lz,Zone z){
     ElementZone* nouvZ;
     nouvZ=(ElementZone*)malloc(sizeof(ElementZone));
     nouvZ->data=z;
-    if (lz->debut==NULL) lz->debut=nouvZ;
+    if (lz->debut==NULL) {
+            nouvZ->suiv=NULL;
+            lz->debut=nouvZ;
+    }
     else {
         nouvZ->suiv=lz->debut;
         lz->debut=nouvZ;

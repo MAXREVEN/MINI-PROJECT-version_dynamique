@@ -13,10 +13,10 @@ int main()
     int choix, run;
     time_t secondes;
     struct tm instant;
-    ListeConteneur lcont;
-    ListeZone lz;
-    ListeCamion lcam;
-    ListeCollecte lcoll;
+    ListeConteneur lcont=NULL;
+    ListeZone lz=NULL;
+    ListeCamion lcam=NULL;
+    ListeCollecte lcoll=NULL;
     while (1)
     {
         printf("1. Gestion des zones et conteneurs\n");
@@ -161,7 +161,7 @@ int main()
                     printf("choix errone!\n");
             }
             break;
-            {
+            }
         }
         case 3:
         {
@@ -260,7 +260,7 @@ int main()
                     recherche_cam_cont(lcont,lcam);
                     break;
                 }
-                case 0:
+                case 0:{
                     run = 0;
                     break;
                 }

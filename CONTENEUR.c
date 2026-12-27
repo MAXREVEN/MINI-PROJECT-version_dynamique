@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "FUNCTION.h"
+#define x_max 100.0
+#define y_max 100.0
 
 Conteneur saisir_conteneur(){
     Conteneur c;
@@ -254,6 +256,7 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
             e->data.etat=nouvel_etat;
             break;}
         case 7:{
+            float nouvel_y,nouvel_x;
             printf("saisir les coordonnees du conteneur (x entre 0 et %f, y entre 0 et %f)",x_max,y_max);
             scanf("%f\n%f",&nouvel_x,&nouvel_y);
             while (nouvel_x<0 || nouvel_x>x_max || nouvel_y<0 || nouvel_y>y_max){
@@ -269,9 +272,10 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
 
 Conteneur *rechercher_conteneur(ListeConteneur *l,int id_cont){
     if (l==NULL || l->debut==NULL) return NULL;
-    ElementCamion *parc=l->debut;
+    ElementConteneur *parc=l->debut;
     while (parc!=NULL){
         if (parc->data.id_cont==id_cont){
             return &(parc->data);}
         parc = parc->suiv;}
     return NULL;
+}
