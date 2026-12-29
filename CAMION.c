@@ -44,7 +44,7 @@ void afficher_camion(Camion c){
         printf("la valeur d'occupation actuelle : %.2f\n",c.val_occup_cam);
         printf("la zone du camion : %d\n",c.id_zone);
         printf("l'etat du camion : %d\n",c.etat_dispo);
-        printf("la position du camion : (%.2f,.2f)\n",c.x,c.y);
+        printf("la position du camion : (%.2f,%.2f)\n",c.x,c.y);
         float t =(c.max_occup_cam>0)?c.val_occup_cam/c.max_occup_cam:0;
         printf("le taux de remplissage du camion :%.2f\n",t*100);
         if (t>=1){
@@ -263,7 +263,8 @@ void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam){
             printf("saisir la nouvelle zone =");
             scanf("%d",&nouvelle_zone.id_zone);
             if (zone_existe(z,nouvelle_zone.id_zone)==1) e->data.id_zone=nouvelle_zone.id_zone;
-            printf("aucune zone existante !");
+            else
+                printf("aucune zone existante !");
             break;}
         case 5:{
             int nouvel_etat;
