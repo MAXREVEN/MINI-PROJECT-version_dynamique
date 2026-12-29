@@ -51,7 +51,6 @@ int main()
                     scanf("%d", &c);
                     switch (c){
                     case 1:{
-                        init_ListeConteneur(&lcont);
                         int reponse=0;
                         do
                         {
@@ -63,7 +62,6 @@ int main()
                         }while (reponse==1);
                         break;}
                     case 2:{
-                        init_ListeZone(&lz);
                         int rep=0;
                         do{
                         Zone z;
@@ -127,7 +125,6 @@ int main()
                 {
                 case 1:
                     {
-                        initialiser_liste_Camion(&lcam);
                         ajouter_camion(&lcam,&lz);
                         break;
                     }
@@ -159,9 +156,9 @@ int main()
                     break;
                 default:
                     printf("choix errone!\n");
+                }
             }
             break;
-            }
         }
         case 3:
         {
@@ -264,9 +261,9 @@ int main()
                     run = 0;
                     break;
                 }
+                }
             }
             break;
-        }
         case 0:
             exit(0);
         default:
