@@ -29,19 +29,19 @@ void ajoutZone_en_debut(ListeZone*lz,Zone z){
         lz->debut=nouvZ;
     }
 }
-void ajoutZone_en_fin(ListeZone*lz,Zone z){
-    ElementZone* nouvZ,*parc;
-    nouvZ=(ElementZone*)malloc(sizeof(ElementZone));
-    nouvZ->data=z;
-    if (lz->debut==NULL) lz->debut=nouvZ;
-    else{
-        parc=lz->debut;
-        while(parc!=NULL){
-            parc=parc->suiv;
-        }
-        parc=nouvZ;
-        parc->suiv=NULL;
+void ajoutZone_en_fin(ListeZone *lz, Zone z){
+    ElementZone *nouvZ = malloc(sizeof(ElementZone));
+    if (nouvZ == NULL) return;
+    nouvZ->data = z;
+    nouvZ->suiv = NULL;
+    if (lz->debut == NULL) {
+        lz->debut = nouvZ;
+        return;
     }
+    ElementZone *parc = lz->debut;
+    while (parc->suiv != NULL)
+        parc = parc->suiv;
+    parc->suiv = nouvZ;
 }
 int valider_zoneZ(ListeZone *lz,Zone z){
     if (lz->debut == NULL) return 1;
@@ -68,17 +68,18 @@ void ajouter_zone(ListeZone*lz,Zone z){
         }
     }
 }
-void suppr_zone_Z(ListeZone *lz,Zone z){
-    ElementZone* parc=lz->debut;
-    while (parc!=NULL){
-        if (parc->data.id_zone==z.id_zone){
-            ElementZone* tmp;
-            tmp=parc;
-            parc=parc->suiv;
-            free(tmp);
-        }
-        parc=parc->suiv;
+void suppr_zone_Z(ListeZone *lz, Zone z){
+    ElementZone *parc = lz->debut, *preced = NULL;
+    while (parc != NULL && parc->data.id_zone != z.id_zone) {
+        preced = parc;
+        parc = parc->suiv;
     }
+    if (parc == NULL) return;
+    if (preced == NULL)
+        lz->debut = parc->suiv;
+    else
+        preced->suiv = parc->suiv;
+    free(parc);
 }
 void supprimer_zone(ListeZone *lz, Zone z){
     if (lz->debut==NULL) return;
