@@ -48,7 +48,7 @@ void afficher_conteneur(Conteneur c){
         printf("la valeur d'occupation actuelle : %.2f\n",c.val_occup_cont);
         printf("la zone du conteneur : %d\n",c.id_zone);
         printf("l'etat du conteneur : %d\n",c.etat);
-        printf("la position du conteneur : (%.2f,.2f)\n",c.x,c.y);
+        printf("la position du conteneur : (%.2f,%.2f)\n",c.x,c.y);
         if (c.val_occup_cont>=c.val_notif_cont){
             printf("----ALERTE !!! le taux d'occupation du conteneur identifie par l'id %d est trop eleve !! veuillez faire un vidage ---\n",c.id_cont);
         }
@@ -244,7 +244,8 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
             printf("saisir la nouvelle zone =");
             scanf("%d",&nouvelle_zone.id_zone);
             if (zone_existe(lz,nouvelle_zone.id_zone)==1) e->data.id_zone=nouvelle_zone.id_zone;
-            printf("aucune zone existante !");
+            else
+                printf("aucune zone existante !");
             break;}
         case 6:{
             int nouvel_etat;
