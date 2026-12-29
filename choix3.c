@@ -27,7 +27,7 @@ void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll
         printf("Conteneur invalide\n");
         return;}
 
-    float vol = c.val_occup_cont;
+    float vol = c->val_occup_cont;
     if (vol == 0) {
         printf("conteneur deja vide\n");
         return;
