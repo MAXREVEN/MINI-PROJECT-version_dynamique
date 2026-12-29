@@ -13,10 +13,10 @@ int main()
     int choix, run;
     time_t secondes;
     struct tm instant;
-    ListeConteneur lcont=NULL;
-    ListeZone lz=NULL;
-    ListeCamion lcam=NULL;
-    ListeCollecte lcoll=NULL;
+    ListeConteneur lcont={NULL};
+    ListeZone lz={NULL};
+    ListeCamion lcam={NULL};
+    ListeCollecte lcoll={NULL};
     while (1)
     {
         printf("1. Gestion des zones et conteneurs\n");
@@ -274,4 +274,5 @@ int main()
         }
     }
     return 0;
+    }
 }
