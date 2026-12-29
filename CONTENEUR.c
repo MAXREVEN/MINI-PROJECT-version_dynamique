@@ -74,40 +74,34 @@ void ajout_en_tete(ListeConteneur *lc,Conteneur c){
     n->suiv=lc->debut;
     lc->debut=n;
 }
-void ajout_en_queue(ListeConteneur *lc,Conteneur c){
-    ElementConteneur* n;
-    n=(ElementConteneur*)malloc(sizeof(ElementConteneur));
-    n->data=c;
-    n->suiv=NULL;
-    if (lc->debut==NULL)
-        lc->debut=n;
-    else{
-        ElementConteneur* courant=lc->debut;
-        while(courant!=NULL)
-        {
-            courant=courant->suiv;
-        }
-        courant->suiv=n;
+void ajout_en_queue(ListeConteneur *lc, Conteneur c){
+    ElementConteneur *n = malloc(sizeof(ElementConteneur));
+    if (n == NULL) return;
+    n->data = c;
+    n->suiv = NULL;
+    if (lc->debut == NULL) {
+        lc->debut = n;
+        return;
     }
+    ElementConteneur *courant = lc->debut;
+    while (courant->suiv != NULL)
+        courant = courant->suiv;
+    courant->suiv = n;
 }
-void ajout_Conteneur_selon_max_occup(ListeConteneur*lc,Conteneur c){
-    ElementConteneur* n;
-    n=(ElementConteneur*)malloc(sizeof(ElementConteneur));
-    n->data=c;
-    if (lc->debut==NULL) lc->debut=n;
-    else if (lc->debut->suiv==NULL && lc->debut->data.max_occup_cont > c.max_occup_cont){
-        n->suiv=lc->debut;
-        lc->debut=n;
+void ajout_Conteneur_selon_max_occup(ListeConteneur *lc, Conteneur c){
+    ElementConteneur *n = malloc(sizeof(ElementConteneur));
+    if (n == NULL) return;
+    n->data = c;
+    if (lc->debut == NULL || lc->debut->data.max_occup_cont > c.max_occup_cont) {
+        n->suiv = lc->debut;
+        lc->debut = n;
+        return;
     }
-    else {
-        ElementConteneur*parc=lc->debut,*preced;
-        while (parc!=NULL && parc->data.max_occup_cont<=c.max_occup_cont){
-            preced=parc;
-            parc=parc->suiv;
-        }
-        preced->suiv=n;
-        n->suiv=parc;
-    }
+    ElementConteneur *preced = lc->debut;
+    while (preced->suiv != NULL && preced->suiv->data.max_occup_cont <= c.max_occup_cont)
+        preced = preced->suiv;
+    n->suiv = preced->suiv;
+    preced->suiv = n;
 }
 void  ajouter_conteneur(ListeConteneur *lc,Conteneur c){
     if (valide_zoneC(lc,c.id_zone)==1) printf("conteneur exist !\n");
@@ -139,16 +133,19 @@ ElementConteneur* chercher_conteneur(ListeConteneur *lc,int id_cont){
         return parc;
     }
 }
-void  supprimer_conteneur(ListeConteneur *lc,int id_cont){
-    ElementConteneur* ptr=chercher_conteneur(lc,id_cont);
-    if (lc->debut==NULL) return;
-    if (lc->debut==ptr) lc->debut=ptr->suiv;
+void supprimer_conteneur(ListeConteneur *lc, int id_cont){
+    ElementConteneur *ptr = chercher_conteneur(lc, id_cont);
+    if (ptr == NULL) {
+        printf("conteneur introuvable !\n");
+        return;
+    }
+    if (lc->debut == ptr)
+        lc->debut = ptr->suiv;
     else {
-        ElementConteneur*preced=lc->debut;
-        while (preced!=NULL && preced->suiv!=ptr){
-            preced=preced->suiv;
-        }
-        preced->suiv=ptr->suiv;
+        ElementConteneur *preced = lc->debut;
+        while (preced->suiv != ptr)
+            preced = preced->suiv;
+        preced->suiv = ptr->suiv;
     }
     free(ptr);
 }
@@ -186,13 +183,12 @@ void afficher_conteneurs_filtres_par_zones(ListeZone *lz, ListeConteneur *lc){
         }
     }
 }
-void liberer_ListeConteneur(ListeConteneur* lc){
-    if (lc->debut) return;
-    ElementConteneur* tmp;
-    tmp=lc->debut;
-    lc->debut=lc->debut->suiv;
-    free(tmp);
-    liberer_ListeConteneur(lc);
+void liberer_ListeConteneur(ListeConteneur *lc){
+    while (lc->debut != NULL) {
+        ElementConteneur *tmp = lc->debut;
+        lc->debut = tmp->suiv;
+        free(tmp);
+    }
 }
 void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
     if (lc->debut==NULL) {
