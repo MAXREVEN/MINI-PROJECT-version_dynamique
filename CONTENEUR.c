@@ -215,7 +215,7 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
     switch (choix){
         case 1:{
             printf("saisir le nouvelle emplacement =");
-            scanf(" %59[\n]",e->data.emplacement);
+            scanf(" %59[^\n]",e->data.emplacement);
             break;}
         case 2:{
             printf("saisir le nouvel maximuim d'occupation =");
