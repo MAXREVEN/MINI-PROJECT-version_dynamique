@@ -45,8 +45,8 @@ void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll
         printf("Aucun camion disponible\n");
         return; }
 
-    Collecte c = format(*c, *ca, vol);
-    if (!ajouter_collecte(lcoll, c)) {
+    Collecte col = format(*c, *ca, vol);
+    if (!ajouter_collecte(lcoll, col)) {
         printf("erreur lors de l'ajout de la collecte\n");
         return;
     }
