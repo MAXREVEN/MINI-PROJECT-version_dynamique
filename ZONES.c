@@ -8,9 +8,9 @@ Zone saisir_zone(){
     printf("Type ID Zone: \n");
     scanf("%d",&z.id_zone);
     printf("Type Zone Name: \n");
-    scanf(" %49[\n]",z.nom_zone);
+    scanf(" %49[^\n]",z.nom_zone);
     printf("Type Descriprion: \n");
-    scanf(" %99[\n]",z.description);
+    scanf(" %99[^\n]",z.description);
     return z;
 }
 void init_ListeZone(ListeZone* lz){
