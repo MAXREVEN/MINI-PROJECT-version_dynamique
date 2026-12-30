@@ -21,7 +21,8 @@ int main()
     charger_zones(&lz,F_zone);
     charger_camions(&lcam,F_camion);
     charger_collectes(&lcoll,F_collectes);
-    while (1)
+    int quitter = 0;
+    while (!quitter) {
     {
         printf("1. Gestion des zones et conteneurs\n");
         printf("2. Gestion des camions de collecte\n");
@@ -277,7 +278,9 @@ int main()
             afficher_carte(&lz,&lcont,&lcam);
             break;
         case 0:
-            exit(0);
+            case 0:
+                quitter = 1;
+                break;
         default:
             printf("Choix errone!\n");
         }
