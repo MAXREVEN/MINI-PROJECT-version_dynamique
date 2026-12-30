@@ -2,23 +2,7 @@
 #include <stdlib.h>
 #include "FUNCTION.h"
 
-/* 1 = ajoutee, 0 = echec (ID deja utilise ou memoire insuffisante) */
-int ajouter_collecte(ListeCollecte *l, Collecte c){
-    ElementCollecte *dernier = NULL;
-    for (ElementCollecte *p = l->debut; p != NULL; p = p->suiv) {
-        if (p->data.id_collecte == c.id_collecte) return 0;
-        dernier = p;
-    }
-    ElementCollecte *n = malloc(sizeof(ElementCollecte));
-    if (n == NULL) return 0;
-    n->data = c;
-    n->suiv = NULL;
-    if (dernier == NULL) l->debut = n;
-    else dernier->suiv = n;
-    return 1;
-}
 
-/* ---------- zones ---------- */
 int sauvegarder_zones(ListeZone *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "wb");
     if (f == NULL) return 0;
@@ -28,8 +12,6 @@ int sauvegarder_zones(ListeZone *l, const char *nom_fichier){
     if (fclose(f) != 0) ok = 0;
     return ok;
 }
-
-/* a appeler sur une liste vide */
 int charger_zones(ListeZone *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "rb");
     if (f == NULL) return 0;
@@ -50,7 +32,6 @@ int charger_zones(ListeZone *l, const char *nom_fichier){
     return ok;
 }
 
-/* ---------- conteneurs ---------- */
 int sauvegarder_conteneurs(ListeConteneur *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "wb");
     if (f == NULL) return 0;
@@ -60,8 +41,6 @@ int sauvegarder_conteneurs(ListeConteneur *l, const char *nom_fichier){
     if (fclose(f) != 0) ok = 0;
     return ok;
 }
-
-/* a appeler sur une liste vide */
 int charger_conteneurs(ListeConteneur *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "rb");
     if (f == NULL) return 0;
@@ -82,7 +61,6 @@ int charger_conteneurs(ListeConteneur *l, const char *nom_fichier){
     return ok;
 }
 
-/* ---------- camions ---------- */
 int sauvegarder_camions(ListeCamion *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "wb");
     if (f == NULL) return 0;
@@ -92,8 +70,6 @@ int sauvegarder_camions(ListeCamion *l, const char *nom_fichier){
     if (fclose(f) != 0) ok = 0;
     return ok;
 }
-
-/* a appeler sur une liste vide */
 int charger_camions(ListeCamion *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "rb");
     if (f == NULL) return 0;
@@ -114,7 +90,6 @@ int charger_camions(ListeCamion *l, const char *nom_fichier){
     return ok;
 }
 
-/* ---------- collectes ---------- */
 int sauvegarder_collectes(ListeCollecte *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "wb");
     if (f == NULL) return 0;
@@ -124,8 +99,6 @@ int sauvegarder_collectes(ListeCollecte *l, const char *nom_fichier){
     if (fclose(f) != 0) ok = 0;
     return ok;
 }
-
-/* a appeler sur une liste vide */
 int charger_collectes(ListeCollecte *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "rb");
     if (f == NULL) return 0;
