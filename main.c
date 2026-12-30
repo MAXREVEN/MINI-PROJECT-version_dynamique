@@ -22,7 +22,7 @@ int main()
     charger_camions(&lcam,F_camion);
     charger_collectes(&lcoll,F_collectes);
     int quitter = 0;
-    while (!quitter) {
+    while (!quitter)
     {
         printf("1. Gestion des zones et conteneurs\n");
         printf("2. Gestion des camions de collecte\n");
@@ -292,4 +292,3 @@ int main()
     sauvegarder_collectes(&lcoll,F_collectes);
     return 0;
 }
-
