@@ -107,7 +107,7 @@ void ajout_Conteneur_selon_max_occup(ListeConteneur *lc, Conteneur c){
     preced->suiv = n;
 }
 void ajouter_conteneur(ListeConteneur *lc,Conteneur c){
-    if(valide_zoneC(lc,c.id_zone)==1) printf("conteneur exist !\n");
+    if (chercher_conteneur(lc, c.id_cont) != NULL) printf("conteneur existe deja !\n");
     else{
       int choix;
       do{
