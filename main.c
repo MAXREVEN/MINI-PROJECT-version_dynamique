@@ -59,17 +59,6 @@ int main()
                     printf("2. Ajouter un conteneur\n");
                     scanf("%d", &c);
                     switch (c){
-                    case 2:{
-                        int reponse=0;
-                        do
-                        {
-                        Conteneur c;
-                        c=saisir_conteneur(&lz);
-                        ajouter_conteneur(&lcont,c);
-                        printf("Voulez vous ajouter un conteneur? 1 si oui, 0 sinon : \n");
-                        scanf("%d",&reponse);
-                        }while (reponse==1);
-                        break;}
                     case 1:{
                         int rep=0;
                         do{
@@ -80,19 +69,32 @@ int main()
                         scanf("%d",&rep);
                         }while(rep==1);
                         break;}
+                    case 2:{
+                        if (lz.debut == NULL) { printf("Ajoutez d'abord une zone\n"); break; }
+                        int reponse=0;
+                        do
+                        {
+                        Conteneur c;
+                        c=saisir_conteneur(&lz);
+                        ajouter_conteneur(&lcont,c);
+                        printf("Voulez vous ajouter un conteneur? 1 si oui, 0 sinon : \n");
+                        scanf("%d",&reponse);
+                        }while (reponse==1);
+                        break;}
                     default:
                         printf("choix errone!\n");
                     }
                     break;
                 }
                 case 2:
-                {   int id;
+                {   printf("Saisir l'id du conteneur = ");
+                    int id;
                     scanf("%i",&id);
                     modifier_conteneur(&lcont,&lz,id);
                     break;
                 }
                 case 3:
-                {
+                {   printf("Saisir l'id du conteneur = ");
                     int id_cont;
                     scanf("%i",&id_cont);
                     supprimer_conteneur(&lcont,id_cont);
