@@ -280,9 +280,8 @@ int main()
             afficher_carte(&lz,&lcont,&lcam);
             break;
         case 0:
-            case 0:
-                quitter = 1;
-                break;
+            quitter = 1;
+            break;
         default:
             printf("Choix errone!\n");
         }
