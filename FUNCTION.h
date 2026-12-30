@@ -6,6 +6,10 @@
 #include <string.h>
 #include <time.h>
 
+#define F_zone      "zones.dat"
+#define F_conteneur "conteneurs.dat"
+#define F_camion    "camions.dat"
+#define F_collectes "collectes.dat"
 typedef struct
 {
     int id_zone;
