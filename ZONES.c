@@ -5,11 +5,11 @@
 
 Zone saisir_zone(){
     Zone z;
-    printf("Type ID Zone: \n");
+    printf("saisir l'id de la zone = ");
     scanf("%d",&z.id_zone);
-    printf("Type Zone Name: \n");
+    printf("saisir le nom de la zone =");
     scanf(" %49[^\n]",z.nom_zone);
-    printf("Type Descriprion: \n");
+    printf("saisir la description de la zone =");
     scanf(" %99[^\n]",z.description);
     return z;
 }
@@ -54,11 +54,13 @@ int valider_zoneZ(ListeZone *lz,Zone z){
     return 1;
 }
 void ajouter_zone(ListeZone*lz,Zone z){
-    if (valider_zoneZ(lz,z)==0) printf("Existed Zone!\n");
+    if (valider_zoneZ(lz,z)==0) printf("Zone Inexistante !\n");
     else
     {
         int choix;
-        printf("choix d'ajout: \n"); // 1 for ajout en debut 2 for ajout en fin
+        printf ("1. ajout en tete\n");
+        printf ("2. ajout en queue\n");
+        printf("choix d'ajout: \n");
         scanf("%d",&choix);
         switch(choix)
         {
@@ -83,7 +85,7 @@ void suppr_zone_Z(ListeZone *lz, Zone z){
 }
 void supprimer_zone(ListeZone *lz, Zone z){
     if (lz->debut==NULL) return;
-    if (valider_zoneZ(lz,z)==1) printf("Inexisted Zone!\n");
+    if (valider_zoneZ(lz,z)==1) printf("Zone Inexistante !\n");
     else {
         suppr_zone_Z(lz,z);
     }
@@ -112,5 +114,13 @@ void liberer_ListeZone(ListeZone*lz){
         free(tmp);
         liberer_ListeZone(lz);
     }
+}
+
+int zone_existe(ListeZone *l,int id_zone){
+    ElementZone *parc=l->debut;
+    while (parc!=NULL){
+        if (parc->data.id_zone==id_zone) return 1;
+        parc = parc->suiv;}
+    return 0;
 }
 

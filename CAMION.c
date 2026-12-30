@@ -7,7 +7,7 @@
 #define x_max 100.0
 #define y_max 100.0
 
-Camion saisir_camion(){
+Camion saisir_camion(ListeZone *z){
     Camion c;
     printf("saisir l'id du camion =");
     scanf("%d",&c.id_cam);
@@ -25,16 +25,18 @@ Camion saisir_camion(){
         scanf("%f",&c.val_occup_cam);}
     printf("saisir l'id de la zone du camion =");
     scanf("%d",&c.id_zone);
+    while(zone_existe(z,c.id_zone)==0){
+        printf("zone inexistante veuillez ressayez =");
+        scanf("%d",&c.id_zone);}
     printf("saisir l'etat du camion =");
     scanf("%d",&c.etat_dispo);
     while (c.etat_dispo != 0 && c.etat_dispo != 1){  // 1=disponible , 0=occupe
         printf("l'etat doit etre 0 ou 1 ");
         scanf("%d",&c.etat_dispo);}
-    printf("saisir les coordonnees du camion (x entre 0 et %f, y entre 0 et %f)",x_max,y_max);
-    scanf("%f\n%f",&c.x,&c.y);
-    while (c.x < 0 || c.x > x_max || c.y < 0 || c.y > y_max) {
-        printf("coordonnees hors limites !");
-        scanf("%f\n%f", &c.x, &c.y);}
+    printf("saisir les coordonnees du camion (x entre 0 et %f, y entre 0 et %f)= ",x_max,y_max);
+    while(scanf("%f %f",&c.x,&c.y)!=2||c.x<0||c.x>x_max||c.y<0||c.y>y_max){
+        while(getchar()!='\n');
+        printf("coordonnees hors limites!");}
     return c;}
 
 void afficher_camion(Camion c){
@@ -60,14 +62,6 @@ Camion *rechercher_camion(ListeCamion *l,int id_cam) {
     return NULL;
 }
 
-int zone_existe(ListeZone *l,int id_zone){
-    ElementZone *parc=l->debut;
-    while (parc!=NULL){
-        if (parc->data.id_zone==id_zone) return 1;
-        parc = parc->suiv;}
-    return 0;
-}
-
 void initialiser_liste_Camion(ListeCamion *l) {l->debut=NULL;}
 
 void afficher_Camions(ListeCamion *l){
@@ -85,10 +79,10 @@ void ajouter_camion_en_tete(ListeCamion *l,ListeZone *z){
     Camion c;
     int rep=0;
     do
-    {   c=saisir_camion();
+    {   c=saisir_camion(z);
         while (rechercher_camion(l,c.id_cam)!=NULL || zone_existe(z,c.id_zone)==0){
                 printf("veuillez saisir un autre camion!\n");
-                c=saisir_camion();}
+                c=saisir_camion(z);}
         e=(ElementCamion*)malloc(sizeof(ElementCamion));
         e->data=c;
         e->suiv=l->debut;
@@ -102,10 +96,10 @@ void ajouter_camion_en_fin(ListeCamion *l,ListeZone *z){
     Camion c;
     int rep=0;
     do
-    {   c=saisir_camion();
+    {   c=saisir_camion(z);
         while (rechercher_camion(l,c.id_cam)!=NULL || zone_existe(z,c.id_zone)==0){
             printf("veuillez saisir un autre camion !\n");
-            c=saisir_camion();}
+            c=saisir_camion(z);}
         ElementCamion *e=(ElementCamion*)malloc(sizeof(ElementCamion));
         e->data=c;
         e->suiv=NULL;

@@ -5,7 +5,8 @@
 #define x_max 100.0
 #define y_max 100.0
 
-Conteneur saisir_conteneur(){
+
+Conteneur saisir_conteneur(ListeZone *z){
     Conteneur c;
     printf("saisir l'id du conteneur = ");
     scanf("%d",&c.id_cont);
@@ -28,16 +29,18 @@ Conteneur saisir_conteneur(){
         scanf("%f",&c.val_occup_cont);}
     printf("saisir la id de zone = ");
     scanf("%d",&c.id_zone);
-    printf("saisir l'etat du conteneur");
+    while(zone_existe(z,c.id_zone)==0){
+        printf("zone inexistante veuillez ressayez =");
+        scanf("%d",&c.id_zone);}
+    printf("saisir l'etat du conteneur = ");
     scanf("%d",&c.etat);
     while (c.etat!=0 && c.etat!=1) {
         printf("l'etat doit etre 0 ou 1");
         scanf("%d",&c.etat);}
-    printf("saisir les coordonnees du conteneur (x entre 0 et %f , y entre 0 et %f)= ",x_max,y_max);
-    scanf("%f\n%f",&c.x,&c.y);
-    while (c.x<0 || c.x>x_max || c.y<0 || c.y>y_max){
-        printf("coordonnees hors limites ! veuillez ressayez ");
-        scanf("%f\n%f",&c.x,&c.y);}
+    printf("saisir les coordonnees du conteneur (x entre 0 et %f, y entre 0 et %f)= ",x_max,y_max);
+    while(scanf("%f %f",&c.x,&c.y)!=2||c.x<0||c.x>x_max||c.y<0||c.y>y_max){
+        while(getchar()!='\n');
+        printf("coordonnees hors limites!");}
     return c;
 }
 void afficher_conteneur(Conteneur c){
@@ -103,21 +106,25 @@ void ajout_Conteneur_selon_max_occup(ListeConteneur *lc, Conteneur c){
     n->suiv = preced->suiv;
     preced->suiv = n;
 }
-void  ajouter_conteneur(ListeConteneur *lc,Conteneur c){
-    if (valide_zoneC(lc,c.id_zone)==1) printf("conteneur exist !\n");
+void ajouter_conteneur(ListeConteneur *lc,Conteneur c){
+    if(valide_zoneC(lc,c.id_zone)==1) printf("conteneur exist !\n");
     else{
       int choix;
-      printf ("1. ajout en tete\n");
-      printf ("2. ajout en queue\n");
-      printf ("3. ajout selon maximum d'occupation\n");
-      scanf("%d",&choix);
-      switch (choix)
-      {
-        case 1: ajout_en_tete(lc,c);break;
-        case 2: ajout_en_queue(lc,c);break;
-        case 3: ajout_Conteneur_selon_max_occup(lc,c);break;
-        default: printf("choix invalide!\n");
-      }
+      do{
+        printf("1. ajout en tete\n");
+        printf("2. ajout en queue\n");
+        printf("3. ajout selon maximum d'occupation\n");
+        if(scanf("%d",&choix)!=1){
+            while(getchar()!='\n');
+            choix=0;}
+        switch(choix)
+        {
+          case 1: ajout_en_tete(lc,c);break;
+          case 2: ajout_en_queue(lc,c);break;
+          case 3: ajout_Conteneur_selon_max_occup(lc,c);break;
+          default: printf("choix invalide!\n");
+        }
+      }while(choix<1||choix>3);
     }
 }
 ElementConteneur* chercher_conteneur(ListeConteneur *lc,int id_cont){

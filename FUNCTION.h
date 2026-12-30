@@ -74,7 +74,7 @@ typedef struct ListeCollecte{
     ElementCollecte* debut;
 }ListeCollecte;
 
-Conteneur saisir_conteneur();
+Conteneur saisir_conteneur(ListeZone *z);
 void init_ListeConteneur(ListeConteneur* lc);
 void ajout_en_tete(ListeConteneur *lc,Conteneur c);
 void ajout_en_queue(ListeConteneur *lc,Conteneur c);
@@ -91,7 +91,7 @@ void afficher_conteneur_par_zone(ListeConteneur *lc, Zone z);
 void afficher_conteneurs_filtres_par_zones(ListeZone *lz, ListeConteneur *lc);
 void liberer_ListeConteneur(ListeConteneur* lc);
 
-Camion saisir_camion();
+Camion saisir_camion(ListeZone *z);
 void afficher_camion(Camion c);
 Camion *rechercher_camion(ListeCamion *l, int id);
 void initialiser_liste_Camion(ListeCamion *l);
@@ -110,6 +110,7 @@ Camion *chercher_camion_disponible(ListeCamion *l);
 void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam);
 Camion *chercher_camion_proche(ListeCamion *l,Conteneur c);
 float distance(float x1, float y1, float x2, float y2);
+void afficher_carte(ListeZone *lz, ListeConteneur *lc, ListeCamion *lcam);
 
 Zone saisir_zone();
 void init_ListeZone(ListeZone* lz);

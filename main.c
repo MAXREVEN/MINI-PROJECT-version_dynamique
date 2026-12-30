@@ -17,15 +17,23 @@ int main()
     ListeZone lz={NULL};
     ListeCamion lcam={NULL};
     ListeCollecte lcoll={NULL};
+    charger_conteneurs(&lcont,F_conteneur);
+    charger_zones(&lz,F_zone);
+    charger_camions(&lcam,F_camion);
+    charger_collectes(&lcoll,F_collectes);
     while (1)
     {
         printf("1. Gestion des zones et conteneurs\n");
         printf("2. Gestion des camions de collecte\n");
         printf("3. Opérations de collecte et vidage\n");
         printf("4. Statistiques et alertes\n");
+        printf("5. afficher le tableau de bord\n");
         printf("0. Quitter\n" );
         printf("Donner votre choix: ");
-        scanf("%d", &choix);
+        if (scanf("%d",&choix)!=1){
+                while(getchar()!='\n');
+                printf("Choix errone!\n");
+                continue;}
         switch (choix)
         {
         case 1:
@@ -46,28 +54,28 @@ int main()
                 case 1:
                 {
                     int c;
-                    printf("1. Ajouter un conteneur\n");
-                    printf("2. Ajouter une zone\n");
+                    printf("1. Ajouter une zone\n");
+                    printf("2. Ajouter un conteneur\n");
                     scanf("%d", &c);
                     switch (c){
-                    case 1:{
+                    case 2:{
                         int reponse=0;
                         do
                         {
                         Conteneur c;
-                        c=saisir_conteneur();
+                        c=saisir_conteneur(&lz);
                         ajouter_conteneur(&lcont,c);
                         printf("Voulez vous ajouter un conteneur? 1 si oui, 0 sinon : \n");
                         scanf("%d",&reponse);
                         }while (reponse==1);
                         break;}
-                    case 2:{
+                    case 1:{
                         int rep=0;
                         do{
                         Zone z;
                         z=saisir_zone();
                         ajouter_zone(&lz,z);
-                        printf("Voulez vous ajouter un conteneur? 1 si oui, 0 sinon : \n");
+                        printf("Voulez vous ajouter une zone? 1 si oui, 0 sinon : \n");
                         scanf("%d",&rep);
                         }while(rep==1);
                         break;}
@@ -264,12 +272,20 @@ int main()
                 }
             }
             break;
+        }
+        case 5:
+            afficher_carte(&lz,&lcont,&lcam);
+            break;
         case 0:
             exit(0);
         default:
             printf("Choix errone!\n");
         }
     }
+    sauvegarder_conteneurs(&lcont,F_conteneur);
+    sauvegarder_zones(&lz,F_zone);
+    sauvegarder_camions(&lcam,F_camion);
+    sauvegarder_collectes(&lcoll,F_collectes);
     return 0;
-    }
 }
+
