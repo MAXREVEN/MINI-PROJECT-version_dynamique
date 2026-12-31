@@ -52,7 +52,7 @@ static void entete_conteneurs(void){
     printf(LIGNE_CONT);
 }
 
-/* une ligne du tableau */
+
 void afficher_conteneur(Conteneur c){
     float t = (c.max_occup_cont>0) ? c.val_occup_cont/c.max_occup_cont : 0;
     printf("| %-4d | %-20.20s | %-4d | %-12s | %7.2f / %7.2f | %7.2f | %5.1f%% | (%5.1f, %5.1f)  |",
