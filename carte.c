@@ -33,7 +33,7 @@ void afficher_carte(ListeZone *lz, ListeConteneur *lc, ListeCamion *lcam) {
                 for (ElementConteneur *c=lc->debut; c!=NULL; c=c->suiv){
                     if (c->data.id_zone==z->data.id_zone){
                         float r=(c->data.max_occup_cont>0)?(c->data.val_occup_cont/c->data.max_occup_cont)*100.0f:0.0f;
-                        printf("| C%d %s (%f,%f) [%f %%] (%f/%f) |\n",c->data.id_cont,c->data.emplacement,c->data.x,c->data.y,r,c->data.val_occup_cont,c->data.max_occup_cont);
+                        printf("| C%d %s (%.2f,%.2f) [%.2f %%] (%.2f/%.2f) |\n",c->data.id_cont,c->data.emplacement,c->data.x,c->data.y,r,c->data.val_occup_cont,c->data.max_occup_cont);
                     }
                 }
             }
@@ -41,7 +41,7 @@ void afficher_carte(ListeZone *lz, ListeConteneur *lc, ListeCamion *lcam) {
                 for (ElementCamion *t=lcam->debut; t!=NULL; t=t->suiv){
                     if (t->data.id_zone==z->data.id_zone){
                         float r=(t->data.max_occup_cam>0)?(t->data.val_occup_cam/t->data.max_occup_cam)*100.0f:0.0f;
-                        printf("| T%d %s (%f,%f) [%f %%] (%f/%f) |\n",t->data.id_cam,t->data.matricule,t->data.x,t->data.y,r,t->data.val_occup_cam,t->data.max_occup_cam);
+                        printf("| T%d %s (%.2f,%.2f) [%.2f %%] (%.2f/%.2f) |\n",t->data.id_cam,t->data.matricule,t->data.x,t->data.y,r,t->data.val_occup_cam,t->data.max_occup_cam);
                     }
                 }
             }
