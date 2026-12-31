@@ -44,8 +44,7 @@ Conteneur saisir_conteneur(ListeZone *z){
 #define LIGNE_CONT "+------+----------------------+------+--------------+-------------------+---------+--------+-----------------+\n"
 static void entete_conteneurs(void){
     printf(LIGNE_CONT);
-    printf(C_NUM "| %-4s | %-20s | %-4s | %-12s | %-17s | %-7s | %-6s | %-15s |\n" C_RESET,
-           "ID","Emplacement","Zone","Etat","Occupation / Max","Seuil","Taux","Position (x,y)");
+    printf(C_NUM "| %-4s | %-20s | %-4s | %-12s | %-17s | %-7s | %-6s | %-15s |\n" C_RESET,"ID","Emplacement","Zone","Etat","Occupation / Max","Seuil","Taux","Position (x,y)");
     printf(LIGNE_CONT);
 }
 void afficher_conteneur(Conteneur c){
