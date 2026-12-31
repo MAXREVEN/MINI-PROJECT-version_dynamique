@@ -8,8 +8,8 @@ ListeConteneur copier_liste_conteneur(ListeConteneur l){
     ListeConteneur copie;
     init_ListeConteneur(&copie);
     if (l.debut==NULL){
-            printf("aucun conteneur existant !\n");
-            return copie;}
+        printf("aucun conteneur existant !\n");
+        return copie;}
     for (ElementConteneur *p=l.debut;p!=NULL;p=p->suiv){
         ElementConteneur *e=(ElementConteneur *)malloc(sizeof(ElementConteneur));
         e->data=p->data;
@@ -25,24 +25,22 @@ ListeConteneur copier_liste_conteneur(ListeConteneur l){
     }
     return copie;
 }
-
 void trier_Listeconteneur(ListeConteneur *l){
     if (l->debut==NULL) printf("aucun conteneur existant !\n");
     int echange;
     do {
-            echange=0;
-            for (ElementConteneur *p=l->debut; p->suiv!=NULL ;p=p->suiv){
-                float a=(p->data.val_occup_cont/p->data.max_occup_cont);
-                float b=(p->suiv->data.val_occup_cont/p->suiv->data.max_occup_cont);
-                if (a<b || (a==b) && (p->data.val_occup_cont < p->suiv->data.val_occup_cont)){
-                    Conteneur aux=p->data;
-                    p->data=p->suiv->data;
-                    p->suiv->data=aux;
-                    echange=1;}
-            }
-    } while(echange==1);
+        echange=0;
+        for (ElementConteneur *p=l->debut; p->suiv!=NULL ;p=p->suiv){
+            float a=(p->data.val_occup_cont/p->data.max_occup_cont);
+            float b=(p->suiv->data.val_occup_cont/p->suiv->data.max_occup_cont);
+            if (a<b || (a==b) && (p->data.val_occup_cont < p->suiv->data.val_occup_cont)){
+                Conteneur aux=p->data;
+                p->data=p->suiv->data;
+                p->suiv->data=aux;
+                echange=1;}
+        }
+    }while(echange==1);
 }
-
 void liste_prioritaire(ListeConteneur l){
     if (l.debut==NULL) {
         printf("aucun conteneur existant !\n");
@@ -52,9 +50,7 @@ void liste_prioritaire(ListeConteneur l){
     trier_Listeconteneur(&copie);
     afficher_conteneurs(&copie);
     liberer_ListeConteneur(&copie);
-
 }
-
 float historique_collecte_conteneur(ListeCollecte *lco,int id_cont){
     if (lco==NULL) return 0;
     float v=0;
@@ -63,7 +59,6 @@ float historique_collecte_conteneur(ListeCollecte *lco,int id_cont){
     }
     return v;
 }
-
 void stat_par_zone(ListeZone *lz, ListeCollecte *lco, ListeConteneur *lc){
     int i=1;
     if (lz->debut==NULL) printf("aucun zone existante !\n");
@@ -80,8 +75,8 @@ void stat_par_zone(ListeZone *lz, ListeCollecte *lco, ListeConteneur *lc){
         }
         printf(" --- les informations de la zone numero %d ---\n",i);
         if (nb==0) {
-                printf("aucun conteneur dans zone %d",e->data.id_zone);
-                continue;}
+            printf("aucun conteneur dans zone %d",e->data.id_zone);
+            continue;}
         float t =100*(somme_occup/somme_max);
         printf("l'identifiant de la zone = %d\nle nombre de conteneurs existants = %d\nla somme d'ocuupation actuelle = %f\nle taux de remplissage = %f\n volume total collecte = %f\n",e->data.id_zone,nb,somme_occup,t,volume);
         i++;
