@@ -5,8 +5,7 @@
 #define y_max 100.0
 #define LARGEUR 20
 #define HAUTEUR 6
-
-void afficher_carte(ListeZone *lz, ListeConteneur *lc, ListeCamion *lcam) {
+void afficher_carte(ListeZone *lz,ListeConteneur *lc,ListeCamion *lcam){
     printf("\n+--------------------------------------------------------------------------+\n");
     printf("|                  TABLEAU DE BORD - VILLE INTELLIGENTE                    |\n");
     printf("+--------------------------------------------------------------------------+\n");
@@ -15,18 +14,15 @@ void afficher_carte(ListeZone *lz, ListeConteneur *lc, ListeCamion *lcam) {
         printf("+--------------------------------------------------------------------------+\n");
     }
     else{
-        for (ElementZone *z=lz->debut; z!=NULL; z=z->suiv){
+        for (ElementZone *z=lz->debut;z!=NULL;z=z->suiv){
             int nc=0,nt=0;
             if (lc!=NULL){
-                for (ElementConteneur *c=lc->debut; c!=NULL; c=c->suiv){
-                    if (c->data.id_zone==z->data.id_zone) nc++;
-                }
+                for (ElementConteneur *c=lc->debut;c!=NULL;c=c->suiv){
+                    if (c->data.id_zone==z->data.id_zone)nc++;}
             }
             if (lcam!=NULL){
                 for (ElementCamion *t=lcam->debut; t!=NULL; t=t->suiv){
-                    if (t->data.id_zone==z->data.id_zone) nt++;
-                }
-            }
+                    if (t->data.id_zone==z->data.id_zone) nt++;}}
             printf("| ZONE %d : %s | CONTENEURS: %d | CAMIONS: %d |\n",z->data.id_zone,z->data.nom_zone,nc,nt);
             printf("|--------------------------------------------------------------------------|\n");
             if (lc!=NULL){
