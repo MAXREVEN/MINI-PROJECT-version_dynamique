@@ -32,14 +32,6 @@ void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll
         printf("conteneur deja vide\n");
         return;
     }
-
-    /*ElementCamion *ecam = lcam->debut;
-    while (ecam != NULL && !(ecam->data.etat_dispo == 1 && ecam->data.max_occup_cam - ecam->data.val_occup_cam >= vol))
-        ecam = ecam->suiv;
-    if (ecam == NULL) {
-        printf("aucun camion disponible\n");
-        return;
-    }*/
     Camion *ca=chercher_camion_proche(lcam,*c);
     if (ca==NULL) {
         printf("Aucun camion disponible\n");
