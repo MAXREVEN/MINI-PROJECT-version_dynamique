@@ -43,29 +43,34 @@ Conteneur saisir_conteneur(ListeZone *z){
         printf("coordonnees hors limites!");}
     return c;
 }
+#define LIGNE_CONT "+------+----------------------+------+--------------+-------------------+---------+--------+-----------------+\n"
+
+static void entete_conteneurs(void){
+    printf(LIGNE_CONT);
+    printf(C_NUM "| %-4s | %-20s | %-4s | %-12s | %-17s | %-7s | %-6s | %-15s |\n" C_RESET,
+           "ID","Emplacement","Zone","Etat","Occupation / Max","Seuil","Taux","Position (x,y)");
+    printf(LIGNE_CONT);
+}
+
+/* une ligne du tableau */
 void afficher_conteneur(Conteneur c){
-        printf("l'id du conteneur : %d\n",c.id_cont);
-        printf("l'emplacement du conteneur : %59s\n",c.emplacement);
-        printf("la valeur maximale d'occupation : %.2f\n", c.max_occup_cont);
-        printf("la valeur seuil : %.2f\n",c.val_notif_cont);
-        printf("la valeur d'occupation actuelle : %.2f\n",c.val_occup_cont);
-        printf("la zone du conteneur : %d\n",c.id_zone);
-        printf("l'etat du conteneur : %d\n",c.etat);
-        printf("la position du conteneur : (%.2f,%.2f)\n",c.x,c.y);
-        if (c.val_occup_cont>=c.val_notif_cont){
-            printf("----ALERTE !!! le taux d'occupation du conteneur identifie par l'id %d est trop eleve !! veuillez faire un vidage ---\n",c.id_cont);
-        }
+    float t = (c.max_occup_cont>0) ? c.val_occup_cont/c.max_occup_cont : 0;
+    printf("| %-4d | %-20.20s | %-4d | %-12s | %7.2f / %7.2f | %7.2f | %5.1f%% | (%5.1f, %5.1f)  |",
+           c.id_cont, c.emplacement, c.id_zone,
+           c.etat==0 ? "actif" : "hors service",
+           c.val_occup_cont, c.max_occup_cont, c.val_notif_cont, t*100, c.x, c.y);
+    if (c.val_occup_cont>=c.val_notif_cont) printf(C_QUIT " ALERTE : a vider" C_RESET);
+    printf("\n");
 }
 void afficher_conteneurs(ListeConteneur *lc){
-    if (lc->debut==NULL) printf("la liste est vide!\n");
-    else {
-        ElementConteneur* i=lc->debut;
-        while(i!=NULL)
-        {
-            afficher_conteneur(i->data);
-            i=i->suiv;
-        }
+    if (lc->debut==NULL){
+        printf("la liste est vide!\n");
+        return;
     }
+    entete_conteneurs();
+    for (ElementConteneur *i=lc->debut; i!=NULL; i=i->suiv)
+        afficher_conteneur(i->data);
+    printf(LIGNE_CONT);
 }
 void init_ListeConteneur(ListeConteneur* lc){
     lc->debut=NULL;
@@ -111,9 +116,9 @@ void ajouter_conteneur(ListeConteneur *lc,Conteneur c){
     else{
       int choix;
       do{
-        printf("1. ajout en tete\n");
-        printf("2. ajout en queue\n");
-        printf("3. ajout selon maximum d'occupation\n");
+        printf(C_NUM "1." C_RESET " ajout en tete\n");
+        printf(C_NUM "2." C_RESET " ajout en queue\n");
+        printf(C_NUM "3." C_RESET " ajout selon maximum d'occupation\n");
         if(scanf("%d",&choix)!=1){
             while(getchar()!='\n');
             choix=0;}
@@ -170,14 +175,15 @@ int valide_zoneC(ListeConteneur* lc,int idz){    //0 for inexisted Zone 1 for ex
     }
 }
 void afficher_conteneur_par_zone(ListeConteneur *lc, Zone z){
-    if (valide_zoneC(lc,z.id_zone)==0) printf ("Inexisted Zone!\n");
-    else {
-        ElementConteneur* parc=lc->debut;
-        while (parc!=NULL){
-            if (parc->data.id_zone==z.id_zone) afficher_conteneur(parc->data);
-            parc=parc->suiv;
-        }
+    printf(C_PROMPT "\n--- Zone %d : %s ---\n" C_RESET, z.id_zone, z.nom_zone);
+    if (valide_zoneC(lc,z.id_zone)==0){
+        printf("aucun conteneur dans cette zone\n");
+        return;
     }
+    entete_conteneurs();
+    for (ElementConteneur *parc=lc->debut; parc!=NULL; parc=parc->suiv)
+        if (parc->data.id_zone==z.id_zone) afficher_conteneur(parc->data);
+    printf(LIGNE_CONT);
 }
 void afficher_conteneurs_filtres_par_zones(ListeZone *lz, ListeConteneur *lc){
     if (lz->debut==NULL) printf("Pas de Zones!\n");
@@ -206,14 +212,14 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
             printf("aucun camion existant !");
             return;}
     int choix;
-    printf("1. modifier l'emplacement de conteneur\n ");
-    printf("2. modifier le maximuim d'occupation\n");
-    printf("3. modifier la valeur d'occupation actuelle\n");
-    printf("4. modifier la valeur notif actuelle\n");
-    printf("5. modfidier la zone du conteneur\n" );
-    printf("6. modfidier l'etat  du conteneur\n" );
-    printf("7. modifier la position du conteneur\n");
-    printf("Donner votre choix: ");
+    printf(C_NUM "1." C_RESET " modifier l'emplacement de conteneur\n ");
+    printf(C_NUM "2." C_RESET " modifier le maximuim d'occupation\n");
+    printf(C_NUM "3." C_RESET " modifier la valeur d'occupation actuelle\n");
+    printf(C_NUM "4." C_RESET " modifier la valeur notif actuelle\n");
+    printf(C_NUM "5." C_RESET " modfidier la zone du conteneur\n" );
+    printf(C_NUM "6." C_RESET " modfidier l'etat  du conteneur\n" );
+    printf(C_NUM "7." C_RESET " modifier la position du conteneur\n");
+    printf(C_PROMPT "Donner votre choix: " C_RESET);
     scanf("%d", &choix);
     switch (choix){
         case 1:{

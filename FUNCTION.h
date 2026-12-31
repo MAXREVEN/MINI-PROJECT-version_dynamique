@@ -6,6 +6,12 @@
 #include <string.h>
 #include <time.h>
 
+/* couleurs ANSI pour les menus */
+#define C_RESET  "\033[0m"
+#define C_NUM    "\033[1;36m"   /* cyan : numero d'option */
+#define C_QUIT   "\033[1;31m"   /* rouge : retour / quitter */
+#define C_PROMPT "\033[1;33m"   /* jaune : saisie du choix */
+
 #define F_zone      "zones.dat"
 #define F_conteneur "conteneurs.dat"
 #define F_camion    "camions.dat"
@@ -22,7 +28,7 @@ typedef struct {
     char emplacement[60];
     float max_occup_cont, val_notif_cont, val_occup_cont;
     int id_zone;
-    int etat;            // 0 = actif , 1 = hors service
+    int etat;            // 1 = actif , 0 = hors service
     float x,y;
 } Conteneur;
 

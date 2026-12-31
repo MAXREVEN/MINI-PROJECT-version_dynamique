@@ -58,9 +58,9 @@ void ajouter_zone(ListeZone*lz,Zone z){
     else
     {
         int choix;
-        printf ("1. ajout en tete\n");
-        printf ("2. ajout en queue\n");
-        printf("choix d'ajout: \n");
+        printf (C_NUM "1." C_RESET " ajout en tete\n");
+        printf (C_NUM "2." C_RESET " ajout en queue\n");
+        printf(C_PROMPT "choix d'ajout: \n" C_RESET);
         scanf("%d",&choix);
         switch(choix)
         {
@@ -90,20 +90,23 @@ void supprimer_zone(ListeZone *lz, Zone z){
         suppr_zone_Z(lz,z);
     }
 }
+#define LIGNE_ZONE "+------+----------------------+------------------------------------------+\n"
+
+/* une ligne du tableau */
 void afficher_Zone(Zone z){
-    printf("ID Zone: %d\n",z.id_zone);
-    printf("Zone Name: %49s\n",z.nom_zone);
-    printf("Zone Description: %99s\n",z.description);
+    printf("| %-4d | %-20.20s | %-40.40s |\n", z.id_zone, z.nom_zone, z.description);
 }
 void afficher_ListeZone(ListeZone*lz){
-    if (lz->debut==NULL) printf("la liste est vide!\n");
-    else {
-        ElementZone* parc= lz->debut;
-        while (parc!=NULL){
-            afficher_Zone(parc->data);
-            parc=parc->suiv;
-        }
+    if (lz->debut==NULL){
+        printf("la liste est vide!\n");
+        return;
     }
+    printf(LIGNE_ZONE);
+    printf(C_NUM "| %-4s | %-20s | %-40s |\n" C_RESET, "ID","Nom","Description");
+    printf(LIGNE_ZONE);
+    for (ElementZone *parc=lz->debut; parc!=NULL; parc=parc->suiv)
+        afficher_Zone(parc->data);
+    printf(LIGNE_ZONE);
 }
 void liberer_ListeZone(ListeZone*lz){
     if (lz->debut==NULL) return;
@@ -123,4 +126,3 @@ int zone_existe(ListeZone *l,int id_zone){
         parc = parc->suiv;}
     return 0;
 }
-

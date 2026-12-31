@@ -10,6 +10,11 @@
 int main()
 {
     SetConsoleOutputCP(65001);
+    /* activer les couleurs ANSI dans la console Windows */
+    HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode = 0;
+    if (GetConsoleMode(console, &mode))
+        SetConsoleMode(console, mode | 0x0004); /* ENABLE_VIRTUAL_TERMINAL_PROCESSING */
     int choix, run;
     time_t secondes;
     struct tm instant;
@@ -24,13 +29,13 @@ int main()
     int quitter = 0;
     while (!quitter)
     {
-        printf("1. Gestion des zones et conteneurs\n");
-        printf("2. Gestion des camions de collecte\n");
-        printf("3. Opérations de collecte et vidage\n");
-        printf("4. Statistiques et alertes\n");
-        printf("5. afficher le tableau de bord\n");
-        printf("0. Quitter\n" );
-        printf("Donner votre choix: ");
+        printf(C_NUM "1." C_RESET " Gestion des zones et conteneurs\n");
+        printf(C_NUM "2." C_RESET " Gestion des camions de collecte\n");
+        printf(C_NUM "3." C_RESET " Opérations de collecte et vidage\n");
+        printf(C_NUM "4." C_RESET " Statistiques et alertes\n");
+        printf(C_NUM "5." C_RESET " afficher le tableau de bord\n");
+        printf(C_QUIT "0." C_RESET " Quitter\n" );
+        printf(C_PROMPT "Donner votre choix: " C_RESET);
         if (scanf("%d",&choix)!=1){
                 while(getchar()!='\n');
                 printf("Choix errone!\n");
@@ -42,21 +47,21 @@ int main()
             run = 1;
             while (run)
             {
-                printf("1. Ajouter un conteneur / une zone\n");
-                printf("2. Modifier les informations d'un conteneur\n");
-                printf("3. Supprimer un conteneur\n");
-                printf("4. Afficher la liste des conteneurs\n");
-                printf("5. Afficher les conteneurs filtres par zone\n");
-                printf("0. precedent\n" );
-                printf("Donner votre choix: ");
+                printf(C_NUM "1." C_RESET " Ajouter un conteneur / une zone\n");
+                printf(C_NUM "2." C_RESET " Modifier les informations d'un conteneur\n");
+                printf(C_NUM "3." C_RESET " Supprimer un conteneur\n");
+                printf(C_NUM "4." C_RESET " Afficher la liste des conteneurs\n");
+                printf(C_NUM "5." C_RESET " Afficher les conteneurs filtres par zone\n");
+                printf(C_QUIT "0." C_RESET " precedent\n" );
+                printf(C_PROMPT "Donner votre choix: " C_RESET);
                 scanf("%d", &choix);
                 switch (choix)
                 {
                 case 1:
                 {
                     int c;
-                    printf("1. Ajouter une zone\n");
-                    printf("2. Ajouter un conteneur\n");
+                    printf(C_NUM "1." C_RESET " Ajouter une zone\n");
+                    printf(C_NUM "2." C_RESET " Ajouter un conteneur\n");
                     scanf("%d", &c);
                     switch (c){
                     case 1:{
@@ -124,13 +129,13 @@ int main()
             run = 1;
             while (run)
             {
-                printf("1. Ajouter un camion\n");
-                printf("2. Modifier les informations d'un camion\n");
-                printf("3. Supprimer un camion\n");
-                printf("4. Afficher tous les camions et leur taux de remplissage\n");
-                printf("5. Afficher camions filtres par zones \n");
-                printf("0. precedent\n");
-                printf("Donner votre choix = ");
+                printf(C_NUM "1." C_RESET " Ajouter un camion\n");
+                printf(C_NUM "2." C_RESET " Modifier les informations d'un camion\n");
+                printf(C_NUM "3." C_RESET " Supprimer un camion\n");
+                printf(C_NUM "4." C_RESET " Afficher tous les camions et leur taux de remplissage\n");
+                printf(C_NUM "5." C_RESET " Afficher camions filtres par zones \n");
+                printf(C_QUIT "0." C_RESET " precedent\n");
+                printf(C_PROMPT "Donner votre choix = " C_RESET);
                 scanf("%d",&choix);
                 switch (choix)
                 {
@@ -176,11 +181,11 @@ int main()
             run = 1;
             while (run)
             {
-                printf("1. Vider un conteneur\n");
-                printf("2. Décharger un camion\n");
-                printf("3. Afficher l'historique complet des opérations de collecte\n");
-                printf("0. precedent\n");
-                printf("Donner votre choix: ");
+                printf(C_NUM "1." C_RESET " Vider un conteneur\n");
+                printf(C_NUM "2." C_RESET " Décharger un camion\n");
+                printf(C_NUM "3." C_RESET " Afficher l'historique complet des opérations de collecte\n");
+                printf(C_QUIT "0." C_RESET " precedent\n");
+                printf(C_PROMPT "Donner votre choix: " C_RESET);
                 if (scanf("%d", &choix) != 1) {
                     while (getchar() != '\n');
                         continue;
@@ -208,14 +213,14 @@ int main()
             run = 1;
             while (run)
             {
-                printf("1. Afficher la liste prioritaire des conteneurs saturés ou en alerte\n");
-                printf("2. Statistiques de remplissage et de volume collecté par zone\n");
-                printf("3. Statistiques par camion\n");
-                printf("4. Tri des conteneurs ou des opérations\n");
-                printf("5. Recherche d'un conteneur ou d'un camion par ID, emplacement ou zone\n");
-                printf("0. precedent\n");
+                printf(C_NUM "1." C_RESET " Afficher la liste prioritaire des conteneurs saturés ou en alerte\n");
+                printf(C_NUM "2." C_RESET " Statistiques de remplissage et de volume collecté par zone\n");
+                printf(C_NUM "3." C_RESET " Statistiques par camion\n");
+                printf(C_NUM "4." C_RESET " Tri des conteneurs ou des opérations\n");
+                printf(C_NUM "5." C_RESET " Recherche d'un conteneur ou d'un camion par ID, emplacement ou zone\n");
+                printf(C_QUIT "0." C_RESET " precedent\n");
 
-                printf("Donner votre choix: ");
+                printf(C_PROMPT "Donner votre choix: " C_RESET);
                 scanf("%d", &choix);
                 switch (choix)
                 {
@@ -237,14 +242,14 @@ int main()
                 case 4:
                 {
                     int choix,critere,ordre;
-                    printf("1.tri liste de zone\n");
-                    printf("2.tri liste de conteneurs\n");
-                    printf("3.tri liste de camions\n");
-                    printf("4.tri liste de collecte\n");
+                    printf(C_NUM "1." C_RESET "tri liste de zone\n");
+                    printf(C_NUM "2." C_RESET "tri liste de conteneurs\n");
+                    printf(C_NUM "3." C_RESET "tri liste de camions\n");
+                    printf(C_NUM "4." C_RESET "tri liste de collecte\n");
                     scanf("%d",&choix);
-                    printf("critere: ");
+                    printf(C_PROMPT "critere: " C_RESET);
                     scanf("%d",&critere);  // depends de choix precedent
-                    printf("\nordre: \n");
+                    printf(C_PROMPT "\nordre: \n" C_RESET);
                     scanf("%d",&ordre); // 0 asc et 1 dec
                     switch(choix){
                         case 1: {

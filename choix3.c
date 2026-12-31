@@ -90,7 +90,14 @@ void hist_collecte(ListeCollecte *l)
         return;
     }
 
-    for (ElementCollecte *p = l->debut; p != NULL; p = p->suiv) {
-        printf("id_collecte: %d\nid_cont: %d\nid_cam: %d\ndate: %s\nvolume: %.2f\n\n",p->data.id_collecte, p->data.id_cont, p->data.id_cam,p->data.date_hr_collecte, p->data.volume_collecte);
-    }
+    const char *ligne = "+----------+------------+--------+------------------+----------+\n";
+    printf("%s", ligne);
+    printf(C_NUM "| %-8s | %-10s | %-6s | %-16s | %-8s |\n" C_RESET,
+           "Collecte","Conteneur","Camion","Date","Volume");
+    printf("%s", ligne);
+    for (ElementCollecte *p = l->debut; p != NULL; p = p->suiv)
+        printf("| %-8d | %-10d | %-6d | %-16.16s | %8.2f |\n",
+               p->data.id_collecte, p->data.id_cont, p->data.id_cam,
+               p->data.date_hr_collecte, p->data.volume_collecte);
+    printf("%s", ligne);
 }

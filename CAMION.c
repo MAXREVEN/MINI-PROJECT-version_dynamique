@@ -39,18 +39,24 @@ Camion saisir_camion(ListeZone *z){
         printf("coordonnees hors limites!");}
     return c;}
 
+#define LIGNE_CAM "+------+--------------+------+--------------+-------------------+--------+-----------------+\n"
+
+static void entete_camions(void){
+    printf(LIGNE_CAM);
+    printf(C_NUM "| %-4s | %-12s | %-4s | %-12s | %-17s | %-6s | %-15s |\n" C_RESET,
+           "ID","Matricule","Zone","Etat","Occupation / Max","Taux","Position (x,y)");
+    printf(LIGNE_CAM);
+}
+
+/* une ligne du tableau */
 void afficher_camion(Camion c){
-        printf("l'id du camion : %d\n",c.id_cam);
-        printf("matricule : %19s\n",c.matricule);
-        printf("la valeur maximale d'occupation : %.2f\n",c.max_occup_cam);
-        printf("la valeur d'occupation actuelle : %.2f\n",c.val_occup_cam);
-        printf("la zone du camion : %d\n",c.id_zone);
-        printf("l'etat du camion : %d\n",c.etat_dispo);
-        printf("la position du camion : (%.2f,%.2f)\n",c.x,c.y);
-        float t =(c.max_occup_cam>0)?c.val_occup_cam/c.max_occup_cam:0;
-        printf("le taux de remplissage du camion :%.2f\n",t*100);
-        if (t>=1){
-                printf("----ALERTE !!! le taux de remplissage du camion identifie par %d est trop eleve !! veuillez faire une decharge ---\n",c.id_cam);}
+    float t = (c.max_occup_cam>0) ? c.val_occup_cam/c.max_occup_cam : 0;
+    printf("| %-4d | %-12.12s | %-4d | %-12s | %7.2f / %7.2f | %5.1f%% | (%5.1f, %5.1f)  |",
+           c.id_cam, c.matricule, c.id_zone,
+           c.etat_dispo==1 ? "disponible" : "indisponible",
+           c.val_occup_cam, c.max_occup_cam, t*100, c.x, c.y);
+    if (t>=1) printf(C_QUIT " PLEIN : a decharger" C_RESET);
+    printf("\n");
 }
 Camion *rechercher_camion(ListeCamion *l,int id_cam) {
     if (l==NULL || l->debut==NULL) return NULL;
@@ -65,13 +71,14 @@ Camion *rechercher_camion(ListeCamion *l,int id_cam) {
 void initialiser_liste_Camion(ListeCamion *l) {l->debut=NULL;}
 
 void afficher_Camions(ListeCamion *l){
-    if (l->debut==NULL) {
-            printf("la liste est vide\n");
-            return;}
-    ElementCamion* c=l->debut;
-    while(c!=NULL){
+    if (l==NULL || l->debut==NULL){
+        printf("la liste est vide\n");
+        return;
+    }
+    entete_camions();
+    for (ElementCamion *c=l->debut; c!=NULL; c=c->suiv)
         afficher_camion(c->data);
-        c=c->suiv;}
+    printf(LIGNE_CAM);
 }
 
 void ajouter_camion_en_tete(ListeCamion *l,ListeZone *z){
@@ -117,8 +124,8 @@ void ajouter_camion_en_fin(ListeCamion *l,ListeZone *z){
 
 void ajouter_camion(ListeCamion *l,ListeZone *z){
     int choix;
-    printf ("1. ajout en tete\n");
-    printf ("2. ajout en queue\n");
+    printf (C_NUM "1." C_RESET " ajout en tete\n");
+    printf (C_NUM "2." C_RESET " ajout en queue\n");
     scanf("%d",&choix);
     switch (choix)
     {
@@ -162,8 +169,8 @@ void supprimer_camion_fin(ListeCamion *l){
 
 void  supprimer_camion(ListeCamion *l){
     int choix;
-    printf ("1. supprimer par tete\n");
-    printf ("2. supprimer par queue\n");
+    printf (C_NUM "1." C_RESET " supprimer par tete\n");
+    printf (C_NUM "2." C_RESET " supprimer par queue\n");
     scanf("%d",&choix);
     switch (choix){
         case 1: supprimer_camion_tete(l);break;
@@ -182,17 +189,14 @@ int valider_zone_camion(ListeCamion *l,int id_zone){
 }
 
 void afficher_camion_par_zone(ListeCamion *l, int id_zone){
-    if (l->debut==NULL) {
-            printf("La liste est vide\n");
-            return;}
-    if (valider_zone_camion(l,id_zone)==0) {
-            printf(" aucunn camion dans cette zone !!");
-            return;}
-    ElementCamion *parc=l->debut;
-    while (parc!= NULL){
-        if (parc->data.id_zone==id_zone)
-            afficher_camion(parc->data);
-        parc=parc->suiv;}
+    if (valider_zone_camion(l,id_zone)==0){
+        printf("aucun camion dans cette zone\n");
+        return;
+    }
+    entete_camions();
+    for (ElementCamion *parc=l->debut; parc!=NULL; parc=parc->suiv)
+        if (parc->data.id_zone==id_zone) afficher_camion(parc->data);
+    printf(LIGNE_CAM);
 }
 
 void afficher_camion_filtres_par_zones(ListeZone *lz,ListeCamion *lc){
@@ -226,13 +230,13 @@ void  modifier_camion(ListeCamion *l,ListeZone *z, int id_cam){
             printf("aucun camion existant !");
             return;}
     int choix;
-    printf("1. modifier la matricule du camion\n ");
-    printf("2. modifier le maximuim d'occupation\n");
-    printf("3. modifier la valeur d'occupation actuelle\n");
-    printf("4. modfidier la zone du camion\n" );
-    printf("5. modfidier l'etat  du camion\n" );
-    printf("6. modifier la position du camion\n");
-    printf("Donner votre choix: ");
+    printf(C_NUM "1." C_RESET " modifier la matricule du camion\n ");
+    printf(C_NUM "2." C_RESET " modifier le maximuim d'occupation\n");
+    printf(C_NUM "3." C_RESET " modifier la valeur d'occupation actuelle\n");
+    printf(C_NUM "4." C_RESET " modfidier la zone du camion\n" );
+    printf(C_NUM "5." C_RESET " modfidier l'etat  du camion\n" );
+    printf(C_NUM "6." C_RESET " modifier la position du camion\n");
+    printf(C_PROMPT "Donner votre choix: " C_RESET);
     scanf("%d", &choix);
     switch (choix){
         case 1:{

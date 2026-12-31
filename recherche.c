@@ -8,16 +8,16 @@
 void recherche_cam_cont(ListeConteneur lcont,ListeCamion lcam)
 {
     int choix1,choix2,choix3;
-    printf("1. recherche des conteneures\n");
-    printf("2. recherche des camion\n");
+    printf(C_NUM "1." C_RESET " recherche des conteneures\n");
+    printf(C_NUM "2." C_RESET " recherche des camion\n");
     scanf("%d", &choix1);
     switch(choix1)
     {
     case 1:
     {
-        printf("1. recherche par ID\n");
-        printf("2. recherche par emplacement\n");
-        printf("3. recherche par zone\n");
+        printf(C_NUM "1." C_RESET " recherche par ID\n");
+        printf(C_NUM "2." C_RESET " recherche par emplacement\n");
+        printf(C_NUM "3." C_RESET " recherche par zone\n");
         scanf("%d",&choix2);
         switch(choix2)
         {
@@ -54,7 +54,7 @@ void recherche_cam_cont(ListeConteneur lcont,ListeCamion lcam)
             break;
         }
         case 3:
-        {   
+        {
             int x;
             ElementConteneur* parc=lcont.debut;
             printf("donner l'id de la zone ou se trouve le conteneur : \n");
@@ -77,9 +77,9 @@ void recherche_cam_cont(ListeConteneur lcont,ListeCamion lcam)
     }
     case 2:
     {
-        printf("1. recherche par ID\n");
-        printf("2. recherche par matricule\n");
-        printf("3. recherche par zone\n");
+        printf(C_NUM "1." C_RESET " recherche par ID\n");
+        printf(C_NUM "2." C_RESET " recherche par matricule\n");
+        printf(C_NUM "3." C_RESET " recherche par zone\n");
         scanf("%d",&choix3);
         switch(choix3)
         {
@@ -116,7 +116,7 @@ void recherche_cam_cont(ListeConteneur lcont,ListeCamion lcam)
             break;
         }
         case 3:
-        {   
+        {
             int x;
             ElementCamion* parc=lcam.debut;
             printf("donner l'id de la zone ou se trouve le camion : \n");
