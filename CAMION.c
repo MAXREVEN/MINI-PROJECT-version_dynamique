@@ -167,6 +167,23 @@ void supprimer_camion_fin(ListeCamion *l){
         free(parc);
         preced->suiv=NULL;}}
 
+void supprimer_camion_par_id(ListeCamion *l,int id_cam){
+    ElementCamion *ptr=chercher_ElementCamion(l,id_cam);
+    if(ptr==NULL){
+        printf("camion introuvable !\n");
+        return;
+    }
+    if(l->debut==ptr)
+        l->debut=ptr->suiv;
+    else{
+        ElementCamion *preced=l->debut;
+        while(preced->suiv!=ptr)
+            preced=preced->suiv;
+        preced->suiv=ptr->suiv;
+    }
+    free(ptr);
+}
+
 void  supprimer_camion(ListeCamion *l){
     int choix;
     printf (C_NUM "1." C_RESET " supprimer par tete\n");
