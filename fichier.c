@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "FUNCTION.h"
 
-int sauvegarder_zones(ListeZone *l, const char *nom_fichier){
+int sauvegarder_zones(ListeZone *l,const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "wb");
     if (f == NULL) return 0;
     int ok = 1;
@@ -11,109 +11,106 @@ int sauvegarder_zones(ListeZone *l, const char *nom_fichier){
     if (fclose(f) != 0) ok = 0;
     return ok;
 }
-int charger_zones(ListeZone *l, const char *nom_fichier){
+int charger_zones(ListeZone *l,const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "rb");
     if (f == NULL) return 0;
     Zone x;
     ElementZone *dernier = NULL;
     int ok = 1;
-    while (fread(&x, sizeof(Zone), 1, f) == 1) {
+    while (fread(&x,sizeof(Zone), 1, f) == 1) {
         ElementZone *n = malloc(sizeof(ElementZone));
-        if (n == NULL) { ok = 0; break; }
-        n->data = x;
-        n->suiv = NULL;
-        if (dernier == NULL) l->debut = n;
-        else dernier->suiv = n;
-        dernier = n;
+        if (n == NULL){ ok = 0; break; }
+        n->data =x;
+        n->suiv =NULL;
+        if (dernier== NULL){l->debut = n;}
+        else dernier->suiv= n;
+        dernier= n;
     }
-    if (ferror(f)) ok = 0;
+    if (ferror(f)) ok= 0;
     fclose(f);
     return ok;
 }
-
-int sauvegarder_conteneurs(ListeConteneur *l, const char *nom_fichier){
+int sauvegarder_conteneurs(ListeConteneur *l,const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "wb");
-    if (f == NULL) return 0;
+    if (f ==NULL) return 0;
     int ok = 1;
-    for (ElementConteneur *p = l->debut; p != NULL && ok; p = p->suiv)
-        ok = fwrite(&p->data, sizeof(Conteneur), 1, f) == 1;
+    for (ElementConteneur *p =l->debut;p != NULL && ok; p =p->suiv)
+        ok = fwrite(&p->data,sizeof(Conteneur), 1, f) ==1;
     if (fclose(f) != 0) ok = 0;
     return ok;
 }
 int charger_conteneurs(ListeConteneur *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "rb");
-    if (f == NULL) return 0;
+    if (f ==NULL)return 0;
     Conteneur x;
-    ElementConteneur *dernier = NULL;
+    ElementConteneur *dernier =NULL;
     int ok = 1;
-    while (fread(&x, sizeof(Conteneur), 1, f) == 1) {
+    while (fread(&x, sizeof(Conteneur), 1, f) ==1) {
         ElementConteneur *n = malloc(sizeof(ElementConteneur));
-        if (n == NULL) { ok = 0; break; }
-        n->data = x;
-        n->suiv = NULL;
-        if (dernier == NULL) l->debut = n;
+        if (n ==NULL) {ok = 0; break;}
+        n->data =x;
+        n->suiv =NULL;
+        if (dernier ==NULL) l->debut =n;
         else dernier->suiv = n;
-        dernier = n;
+        dernier= n;
     }
     if (ferror(f)) ok = 0;
     fclose(f);
     return ok;
 }
-
 int sauvegarder_camions(ListeCamion *l, const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "wb");
     if (f == NULL) return 0;
     int ok = 1;
     for (ElementCamion *p = l->debut; p != NULL && ok; p = p->suiv)
         ok = fwrite(&p->data, sizeof(Camion), 1, f) == 1;
-    if (fclose(f) != 0) ok = 0;
+    if (fclose(f) != 0) ok =0;
     return ok;
 }
-int charger_camions(ListeCamion *l, const char *nom_fichier){
+int charger_camions(ListeCamion *l,const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "rb");
-    if (f == NULL) return 0;
+    if (f ==NULL) return 0;
     Camion x;
-    ElementCamion *dernier = NULL;
+    ElementCamion *dernier =NULL;
     int ok = 1;
     while (fread(&x, sizeof(Camion), 1, f) == 1) {
         ElementCamion *n = malloc(sizeof(ElementCamion));
-        if (n == NULL) { ok = 0; break; }
+        if (n ==NULL) { ok = 0; break; }
         n->data = x;
-        n->suiv = NULL;
-        if (dernier == NULL) l->debut = n;
+        n->suiv =NULL;
+        if (dernier ==NULL) l->debut = n;
         else dernier->suiv = n;
-        dernier = n;
+        dernier= n;
     }
     if (ferror(f)) ok = 0;
     fclose(f);
     return ok;
 }
-
-int sauvegarder_collectes(ListeCollecte *l, const char *nom_fichier){
+int sauvegarder_collectes(ListeCollecte *l,const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "wb");
-    if (f == NULL) return 0;
+    if (f ==NULL) return 0;
     int ok = 1;
-    for (ElementCollecte *p = l->debut; p != NULL && ok; p = p->suiv)
+    for (ElementCollecte *p = l->debut; p !=NULL && ok; p = p->suiv)
         ok = fwrite(&p->data, sizeof(Collecte), 1, f) == 1;
     if (fclose(f) != 0) ok = 0;
     return ok;
 }
-int charger_collectes(ListeCollecte *l, const char *nom_fichier){
+int charger_collectes(ListeCollecte *l,const char *nom_fichier){
     FILE *f = fopen(nom_fichier, "rb");
-    if (f == NULL) return 0;
+    if (f ==NULL) return 0;
     Collecte x;
-    ElementCollecte *dernier = NULL;
+    ElementCollecte *dernier= NULL;
     int ok = 1;
     while (fread(&x, sizeof(Collecte), 1, f) == 1) {
         ElementCollecte *n = malloc(sizeof(ElementCollecte));
-        if (n == NULL) { ok = 0; break; }
+        if (n ==NULL) { ok = 0; break; }
         n->data = x;
-        n->suiv = NULL;
+        n->suiv =NULL;
         if (dernier == NULL) l->debut = n;
         else dernier->suiv = n;
         dernier = n;
     }
-    if (ferror(f)) ok = 0;
+    if (ferror(f)) ok= 0;
     fclose(f);
     return ok;
 }
