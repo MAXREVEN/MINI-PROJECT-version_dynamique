@@ -186,12 +186,18 @@ void supprimer_camion_par_id(ListeCamion *l,int id_cam){
 
 void  supprimer_camion(ListeCamion *l){
     int choix;
-    printf (C_NUM "1." C_RESET " supprimer par tete\n");
-    printf (C_NUM "2." C_RESET " supprimer par queue\n");
+    printf ("1. supprimer par tete\n");
+    printf ("2. supprimer par queue\n");
+    printf ("3. supprimer selon l'id\n");
     scanf("%d",&choix);
     switch (choix){
         case 1: supprimer_camion_tete(l);break;
         case 2: supprimer_camion_fin(l);break;
+        case 3:
+            int id;
+            printf("saisir l'id du camion a supprimer =");
+            scanf("%d",&id);
+            supprimer_camion_par_id(l,id);break;
         default:
             printf("choix errone!\n");
     }
