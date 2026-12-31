@@ -49,7 +49,7 @@ static void entete_conteneurs(void){
 }
 void afficher_conteneur(Conteneur c){
     float t = (c.max_occup_cont>0) ? c.val_occup_cont/c.max_occup_cont : 0;
-    printf("| %-4d | %-20.20s | %-4d | %-12s | %7.2f / %7.2f | %7.2f | %5.1f%% | (%5.1f, %5.1f)  |",c.id_cont, c.emplacement, c.id_zone,c.etat==0 ? "actif" : "hors service",c.val_occup_cont, c.max_occup_cont, c.val_notif_cont, t*100, c.x, c.y);
+    printf("| %-4d | %-20.20s | %-4d | %-12s | %7.2f / %7.2f | %7.2f | %5.1f%% | (%5.1f, %5.1f)  |",c.id_cont, c.emplacement, c.id_zone,c.etat==1 ? "actif" : "hors service",c.val_occup_cont, c.max_occup_cont, c.val_notif_cont, t*100, c.x, c.y);
     if (c.val_occup_cont>=c.val_notif_cont) printf(C_QUIT " ALERTE : a vider" C_RESET);
     printf("\n");
 }
