@@ -5,24 +5,21 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-
-
 #define C_RESET  "\033[0m"
 #define C_NUM    "\033[1;36m"   /* cyan : numero d'option */
 #define C_QUIT   "\033[1;31m"   /* rouge : retour / quitter */
 #define C_PROMPT "\033[1;33m"   /* jaune : saisie du choix */
-
 #define F_zone      "zones.dat"
 #define F_conteneur "conteneurs.dat"
 #define F_camion    "camions.dat"
 #define F_collectes "collectes.dat"
+
 typedef struct
 {
     int id_zone;
     char nom_zone[50];
     char description[100];
 } Zone;
-
 typedef struct {
     int id_cont;
     char emplacement[60];
@@ -31,7 +28,6 @@ typedef struct {
     int etat;            // 1 = actif , 0 = hors service
     float x,y;
 } Conteneur;
-
 typedef struct {
     int id_cam;
     char matricule[20];
@@ -40,42 +36,32 @@ typedef struct {
     int etat_dispo;      // 1 = disponible , 0 = indisponible
     float x,y;
 } Camion;
-
 typedef struct {
     int id_collecte, id_cont, id_cam;
     char date_hr_collecte[20];        // "JJ/MM/AAAA HH:MM"
     float volume_collecte;
 } Collecte;
-
-
 typedef struct ElementZone {
     Zone data;
     struct ElementZone *suiv;
 } ElementZone;
-
 typedef struct ListeZone{
     ElementZone * debut;
 }ListeZone;
-
 typedef struct ElementConteneur {
     Conteneur data;
     struct ElementConteneur *suiv;
 } ElementConteneur;
-
 typedef struct ListeConteneur{
     ElementConteneur * debut;
 }ListeConteneur;
-
 typedef struct ElementCamion {
     Camion data;
     struct ElementCamion *suiv;
 } ElementCamion;
-
 typedef struct ListeCamion{
     ElementCamion* debut;
 }ListeCamion;
-
-
 typedef struct ElementCollecte {
     Collecte data;
     struct ElementCollecte *suiv;
