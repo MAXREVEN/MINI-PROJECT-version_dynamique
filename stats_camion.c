@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "FUNCTION.h"
-void stats_par_camion(ListeCamion *lcam,ListeCollecte *lcoll)
-{
+void stats_par_camion(ListeCamion *lcam,ListeCollecte *lcoll){   
     float volume_global =0.0f;
     int rotations_globales=0;
     printf("\n===== STATISTIQUES PAR CAMION =====\n");
@@ -25,11 +24,8 @@ void stats_par_camion(ListeCamion *lcam,ListeCollecte *lcoll)
                 nb_collectes++;
                 if (charge_sim > 0.0f && charge_sim + v>cam->max_occup_cam){
                     nb_rotations++;
-                    charge_sim = 0.0f;
-                }
-                charge_sim +=v;
-            }
-        }
+                    charge_sim = 0.0f;}
+                charge_sim +=v;}}
         float taux = (cam->max_occup_cam > 0)?(cam->val_occup_cam / cam->max_occup_cam) * 100.0f: 0.0f;
         printf("%-5d %-14s %-6d %-12.2f %-10d %-10d %-14.2f %-7.1f%%\n",cam->id_cam, cam->matricule, cam->id_zone,volume_total, nb_collectes, nb_rotations,cam->val_occup_cam, taux);
         volume_global +=volume_total;
