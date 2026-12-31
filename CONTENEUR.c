@@ -4,8 +4,6 @@
 #include "FUNCTION.h"
 #define x_max 100.0
 #define y_max 100.0
-
-
 Conteneur saisir_conteneur(ListeZone *z){
     Conteneur c;
     printf("saisir l'id du conteneur = ");
@@ -44,21 +42,15 @@ Conteneur saisir_conteneur(ListeZone *z){
     return c;
 }
 #define LIGNE_CONT "+------+----------------------+------+--------------+-------------------+---------+--------+-----------------+\n"
-
 static void entete_conteneurs(void){
     printf(LIGNE_CONT);
     printf(C_NUM "| %-4s | %-20s | %-4s | %-12s | %-17s | %-7s | %-6s | %-15s |\n" C_RESET,
            "ID","Emplacement","Zone","Etat","Occupation / Max","Seuil","Taux","Position (x,y)");
     printf(LIGNE_CONT);
 }
-
-
 void afficher_conteneur(Conteneur c){
     float t = (c.max_occup_cont>0) ? c.val_occup_cont/c.max_occup_cont : 0;
-    printf("| %-4d | %-20.20s | %-4d | %-12s | %7.2f / %7.2f | %7.2f | %5.1f%% | (%5.1f, %5.1f)  |",
-           c.id_cont, c.emplacement, c.id_zone,
-           c.etat==0 ? "actif" : "hors service",
-           c.val_occup_cont, c.max_occup_cont, c.val_notif_cont, t*100, c.x, c.y);
+    printf("| %-4d | %-20.20s | %-4d | %-12s | %7.2f / %7.2f | %7.2f | %5.1f%% | (%5.1f, %5.1f)  |",c.id_cont, c.emplacement, c.id_zone,c.etat==0 ? "actif" : "hors service",c.val_occup_cont, c.max_occup_cont, c.val_notif_cont, t*100, c.x, c.y);
     if (c.val_occup_cont>=c.val_notif_cont) printf(C_QUIT " ALERTE : a vider" C_RESET);
     printf("\n");
 }
@@ -279,7 +271,6 @@ void  modifier_conteneur(ListeConteneur *lc,ListeZone *lz, int id_cont){
             printf("choix errone!\n");}
     }
 }
-
 Conteneur *rechercher_conteneur(ListeConteneur *l,int id_cont){
     if (l==NULL || l->debut==NULL) return NULL;
     ElementConteneur *parc=l->debut;
