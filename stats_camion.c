@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "FUNCTION.h"
-
 void stats_par_camion(ListeCamion *lcam,ListeCollecte *lcoll)
 {
     float volume_global =0.0f;
