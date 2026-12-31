@@ -48,7 +48,7 @@ static void entete_camions(void){
     printf(LIGNE_CAM);
 }
 
-/* une ligne du tableau */
+
 void afficher_camion(Camion c){
     float t = (c.max_occup_cam>0) ? c.val_occup_cam/c.max_occup_cam : 0;
     printf("| %-4d | %-12.12s | %-4d | %-12s | %7.2f / %7.2f | %5.1f%% | (%5.1f, %5.1f)  |",
