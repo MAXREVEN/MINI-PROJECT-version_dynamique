@@ -54,7 +54,7 @@ int valider_zoneZ(ListeZone *lz,Zone z){
     return 1;
 }
 void ajouter_zone(ListeZone*lz,Zone z){
-    if (valider_zoneZ(lz,z)==0) printf("Zone Inexistante !\n");
+    if (valider_zoneZ(lz,z)==0) printf("Zone existe !\n");
     else
     {
         int choix;
