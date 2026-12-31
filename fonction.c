@@ -3,7 +3,20 @@
 #include <time.h>
 #include "FUNCTION.h"
 
-
+int ajouter_collecte(ListeCollecte *l, Collecte c){
+    ElementCollecte *dernier = NULL;
+    for (ElementCollecte *p = l->debut; p != NULL; p = p->suiv) {
+        if (p->data.id_collecte == c.id_collecte) return 0;
+        dernier = p;
+    }
+    ElementCollecte *n = malloc(sizeof(ElementCollecte));
+    if (n == NULL) return 0;
+    n->data = c;
+    n->suiv = NULL;
+    if (dernier == NULL) l->debut = n;
+    else dernier->suiv = n;
+    return 1;
+}
 Collecte format(Conteneur a,Camion b,float z)
 {
     Collecte x;
