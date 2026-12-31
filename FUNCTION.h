@@ -112,6 +112,7 @@ void ajouter_camion(ListeCamion *l,ListeZone *z);
 ElementCamion *chercher_ElementCamion(ListeCamion *l, int id_cam);
 void supprimer_camion_tete(ListeCamion *l);
 void supprimer_camion_fin(ListeCamion *l);
+void supprimer_camion_par_id(ListeCamion *l,int id_cam);
 void supprimer_camion(ListeCamion *l);
 int valider_zone_camion(ListeCamion *l, int id_zone);
 void afficher_camion_par_zone(ListeCamion *l, int id_zone);
