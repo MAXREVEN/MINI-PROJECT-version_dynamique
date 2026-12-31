@@ -91,8 +91,6 @@ void supprimer_zone(ListeZone *lz, Zone z){
     }
 }
 #define LIGNE_ZONE "+------+----------------------+------------------------------------------+\n"
-
-/* une ligne du tableau */
 void afficher_Zone(Zone z){
     printf("| %-4d | %-20.20s | %-40.40s |\n", z.id_zone, z.nom_zone, z.description);
 }
@@ -118,7 +116,6 @@ void liberer_ListeZone(ListeZone*lz){
         liberer_ListeZone(lz);
     }
 }
-
 int zone_existe(ListeZone *l,int id_zone){
     ElementZone *parc=l->debut;
     while (parc!=NULL){
