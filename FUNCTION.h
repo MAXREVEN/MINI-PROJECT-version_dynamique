@@ -6,7 +6,7 @@
 #include <string.h>
 #include <time.h>
 
-/* couleurs ANSI pour les menus */
+
 #define C_RESET  "\033[0m"
 #define C_NUM    "\033[1;36m"   /* cyan : numero d'option */
 #define C_QUIT   "\033[1;31m"   /* rouge : retour / quitter */
