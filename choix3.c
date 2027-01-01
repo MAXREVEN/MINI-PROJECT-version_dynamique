@@ -34,7 +34,10 @@ void vider_conteneur(ListeConteneur *lc, ListeCamion *lcam, ListeCollecte *lcoll
         printf("erreur lors de l'ajout de la collecte\n");
         return;}
     ca->val_occup_cam+=vol;
-    c->val_occup_cont = 0;}
+    c->val_occup_cont = 0;
+    ca->x=c->x;
+    ca->y=c->y;
+    ca->id_zone=c->id_zone;}
 void dech_camion(ListeCamion *l){
     if (l->debut == NULL) {
         printf("aucun camion\n");
