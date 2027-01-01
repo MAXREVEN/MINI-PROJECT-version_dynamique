@@ -60,8 +60,15 @@ float historique_collecte_conteneur(ListeCollecte *lco,int id_cont){
     return v;
 }
 void stat_par_zone(ListeZone *lz, ListeCollecte *lco, ListeConteneur *lc){
-    int i=1;
-    if (lz->debut==NULL) printf("aucun zone existante !\n");
+    if (lz->debut==NULL) {
+        printf("aucune zone existante !\n");
+        return;
+    }
+    const char *ligne = "+--------+----------------+------------+------------+----------+------------+\n";
+    printf("%s", ligne);
+    printf(C_NUM "| %-6s | %-14s | %-10s | %-10s | %-8s | %-10s |\n" C_RESET,
+           "Zone","Nom","Conteneurs","Occupation","Taux","Collecte");
+    printf("%s", ligne);
     for (ElementZone *e=lz->debut; e!=NULL; e=e->suiv){
         float somme_occup=0,somme_max=0,volume=0;
         int nb=0;
@@ -73,12 +80,9 @@ void stat_par_zone(ListeZone *lz, ListeCollecte *lco, ListeConteneur *lc){
                 volume+=historique_collecte_conteneur(lco,c->data.id_cont);
             }
         }
-        printf(" --- les informations de la zone numero %d ---\n",i);
-        if (nb==0) {
-            printf("aucun conteneur dans zone %d",e->data.id_zone);
-            continue;}
-        float t =100*(somme_occup/somme_max);
-        printf("l'identifiant de la zone = %d\nle nombre de conteneurs existants = %d\nla somme d'ocuupation actuelle = %f\nle taux de remplissage = %f\n volume total collecte = %f\n",e->data.id_zone,nb,somme_occup,t,volume);
-        i++;
-        }
+        float t = (somme_max>0) ? 100*(somme_occup/somme_max) : 0;
+        printf("| %-6d | %-14.14s | %10d | %10.2f | %7.1f%% | %10.2f |\n",
+               e->data.id_zone, e->data.nom_zone, nb, somme_occup, t, volume);
+    }
+    printf("%s", ligne);
 }
