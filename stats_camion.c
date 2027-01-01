@@ -10,7 +10,7 @@ void stats_par_camion(ListeCamion *lcam,ListeCollecte *lcoll){
         return;}
     const char *ligne = "+--------+----------------+--------+------------+-----------+-----------+------------+----------+\n";
     printf("%s", ligne);
-    printf(C_NUM "| %-6s | %-14s | %-6s | %-10s | %-9s | %-9s | %-10s | %-8s |\n" C_RESET,  //%-Xs the - aligns the words on the left
+    printf(C_NUM "| %-6s | %-14s | %-6s | %-10s | %-9s | %-9s | %-10s | %-8s |\n" C_RESET,  //%-Xs the '-' aligns the words on the left
            "Camion","Matricule","Zone","Collecte","Collectes","Rotations","Charge","Taux");
     printf("%s", ligne);
     for (ElementCamion *ec = lcam->debut; ec != NULL; ec =ec->suiv) {
