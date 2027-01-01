@@ -18,7 +18,7 @@ Collecte format(Conteneur a,Camion b,float z){
     Collecte x;
     x.id_cont=a.id_cont;
     x.id_cam=b.id_cam;
-    printf("ID:");
+    printf("ID du collecte:");
     scanf("%d",&x.id_collecte);
     date(x.date_hr_collecte, sizeof x.date_hr_collecte);
     x.volume_collecte=z;
