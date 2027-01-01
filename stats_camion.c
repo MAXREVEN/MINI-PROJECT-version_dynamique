@@ -7,8 +7,12 @@ void stats_par_camion(ListeCamion *lcam,ListeCollecte *lcoll){
     printf("\n===== STATISTIQUES PAR CAMION =====\n");
     if (lcam ==NULL || lcam->debut ==NULL) {
         printf("Aucun camion enregistre.\n");
-        return;
-    }
+        return;}
+    const char *ligne = "+--------+----------------+--------+------------+-----------+-----------+------------+----------+\n";
+    printf("%s", ligne);
+    printf(C_NUM "| %-6s | %-14s | %-6s | %-10s | %-9s | %-9s | %-10s | %-8s |\n" C_RESET,
+           "Camion","Matricule","Zone","Collecte","Collectes","Rotations","Charge","Taux");
+    printf("%s", ligne);
     for (ElementCamion *ec = lcam->debut; ec != NULL; ec =ec->suiv) {
         Camion *cam =&ec->data;
         float volume_total =0.0f;
@@ -27,9 +31,12 @@ void stats_par_camion(ListeCamion *lcam,ListeCollecte *lcoll){
                     charge_sim = 0.0f;}
                 charge_sim +=v;}}
         float taux = (cam->max_occup_cam > 0)?(cam->val_occup_cam / cam->max_occup_cam) * 100.0f: 0.0f;
-        printf("%-5d %-14s %-6d %-12.2f %-10d %-10d %-14.2f %-7.1f%%\n",cam->id_cam, cam->matricule, cam->id_zone,volume_total, nb_collectes, nb_rotations,cam->val_occup_cam, taux);
+        printf("| %-6d | %-14.14s | %-6d | %10.2f | %9d | %9d | %10.2f | %7.1f%% |\n",
+               cam->id_cam, cam->matricule, cam->id_zone, volume_total,
+               nb_collectes, nb_rotations, cam->val_occup_cam, taux);
         volume_global +=volume_total;
         rotations_globales +=nb_rotations;
     }
+    printf("%s", ligne);
     printf("Total : volume collecte = %.2f | rotations = %d\n",volume_global,rotations_globales);
 }
