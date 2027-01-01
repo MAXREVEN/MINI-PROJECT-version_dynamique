@@ -3,7 +3,6 @@
 #include <string.h>
 #include <time.h>
 #include "FUNCTION.h"
-
 ListeConteneur copier_liste_conteneur(ListeConteneur l){
     ListeConteneur copie;
     init_ListeConteneur(&copie);
@@ -23,8 +22,7 @@ ListeConteneur copier_liste_conteneur(ListeConteneur l){
                         parc=parc->suiv;}
                 preced->suiv=e;}
     }
-    return copie;
-}
+    return copie;}
 void trier_Listeconteneur(ListeConteneur *l){
     if (l->debut==NULL) printf("aucun conteneur existant !\n");
     int echange;
@@ -62,8 +60,7 @@ float historique_collecte_conteneur(ListeCollecte *lco,int id_cont){
 void stat_par_zone(ListeZone *lz, ListeCollecte *lco, ListeConteneur *lc){
     if (lz->debut==NULL) {
         printf("aucune zone existante !\n");
-        return;
-    }
+        return;}
     const char *ligne = "+--------+----------------+------------+------------+----------+------------+\n";
     printf("%s", ligne);
     printf(C_NUM "| %-6s | %-14s | %-10s | %-10s | %-8s | %-10s |\n" C_RESET,
